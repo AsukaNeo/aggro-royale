@@ -67,7 +67,7 @@ You need [Build Tools for Visual Studio 2022](https://visualstudio.microsoft.com
 
 1. Clone this repository, and next to it the toolkit at its supported version, with this project's patch:
    ```bash
-   git clone --branch v0.16.0 https://github.com/sp00nznet/xboxrecomp.git
+   git clone --branch v0.18.0 https://github.com/sp00nznet/xboxrecomp.git
    cd xboxrecomp && git apply ../aggro-royale/patches/xboxrecomp-local.patch
    ```
 2. Put your game in `aggro-royale/game` (`default.xbe` and its `media` folder).
@@ -89,7 +89,7 @@ Any Xbox-style controller works and plays as player 1. On the keyboard: **Enter*
 
 ## Settings
 
-Press **F10**, or **Back+Start** on the pad, at any time. The settings sit under four tabs (Q/E, Tab or the bumpers switch them), each with a line explaining what it does, and the mouse works too.
+Press **F10**, or **Back+Start** on the pad, at any time. The settings sit under five tabs (Q/E, Tab or the bumpers switch them), each with a line explaining what it does, and the mouse works too.
 
 <p align="center">
   <img src="docs/images/settings-display.png" alt="The settings menu, Display tab" width="820">
@@ -99,13 +99,15 @@ Press **F10**, or **Back+Start** on the pad, at any time. The settings sit under
 - **Display mode**: Windowed, Borderless or Fullscreen. Fullscreen switches your monitor to the resolution you pick. Alt+Tab gives your desktop back, and it switches again when you return.
 - **Monitor**: the monitor the game shows on, numbered as Windows numbers them.
 - **Resolution**: every resolution your monitor offers, at its highest refresh rate. After a change the game asks whether to keep it, and goes back by itself after 15 seconds.
-- **VSync**, **Scale** (fit, integer or stretch), **Widescreen**, **Frame generation** and an **FPS counter**.
+- **VSync**, **Scale** (fit, integer or stretch), **Widescreen** with its **Aspect ratio** (16:9, 16:10 or 21:9 ultrawide; menus stay 4:3 and the HUD keeps to the screen edges), **Field of view** (up to 40% wider than the game's own), **Frame generation** and an **FPS counter**.
 
 **Graphics**: the **renderer** (Direct3D 11 or the console's own way), **render resolution** up to 4x the Xbox's, changed while you play, **anisotropic filtering** up to 16x, **sharpening** (AMD FidelityFX CAS), **FXAA**, a **shader** (RetroArch presets through [librashader](https://github.com/SnowflakePowered/librashader), with three CRT looks and AMD FSR included), and the filter used to scale the picture.
 
-**Controls**: **rumble** and an extra **stick dead zone** for worn sticks.
+**Controls**: **rumble**, an extra **stick dead zone** for worn sticks, and **square stick**, which stretches a modern pad's diagonals to the corners the way the original Xbox pad reached them.
 
-**System**: **pause in background** (the game and its sound stop while the window is in the background or minimised), **screenshot**, **save settings** and **exit**.
+**Mods**: your **texture packs**, each switched on or off as you play, **Dump textures** and **Open texture packs folder** (see [Texture packs](#texture-packs)).
+
+**System**: **pause in background** (the game and its sound stop while the window is in the background or minimised), **skip intro movies** (straight to the title screen), **screenshot**, **save settings** and **exit**.
 
 The display changes wait for "Apply display changes", as in Windows' own display settings, and settings that only take effect when the game starts offer a restart. Everything is saved in `aggroroyale.ini` next to the exe:
 
@@ -122,6 +124,23 @@ pause_on_focus_loss=1  ; 0 keeps the game running in the background
 Anything in a `mods` folder next to the game is laid over the game's own files: put a file at `mods/<your mod>/media/...` and it replaces the game's file at that path. Mods load in name order, and starting a folder's name with `_` switches it off.
 
 A mod can also add music (a `soundtrack.txt` listing its songs) or Free Skate levels (a `levels.txt`). That's how the BMX extras work. If you're curious how their levels were made to run in *Aggressive Inline*, see [docs/porting-levels.md](docs/porting-levels.md).
+
+### Texture packs
+
+A texture pack is a folder in `texture_packs` next to the exe, full of PNG (or DDS) images that replace the game's textures, at any resolution. Each image is named for the texture it replaces. To find the names, switch on **Dump textures** on the Mods tab and play: every texture the game shows is saved once to `texture_dump`, already named. Edit or redraw the ones you want, put them in a folder under `texture_packs`, and the pack is listed on the Mods tab at the next start. Switching a pack on or off there takes effect at once.
+
+#### Packs made for the PS2 version
+
+A texture pack made for PCSX2 (the PS2 version, SLUS-20327) can be converted. Its images are named for the PS2's texture memory, so they're matched to ours by picture instead. This needs the project built from source (see [Build it yourself](#build-it-yourself)), which also builds `ddsdecode.exe`, and Python 3.
+
+1. Switch on **Dump textures** and play the levels and menus you want covered. Each texture the game shows is saved once to `texture_dump`.
+2. Convert the pack (a `.zip` or its `replacements` folder):
+   ```bash
+   py -3 tools/pcsx2_texpack.py <pack.zip> build/Release/texture_dump "build/Release/texture_packs/<pack name>"
+   ```
+3. Start the game and switch the pack on in the Mods tab.
+
+Each Xbox texture is matched to the pack image that looks the same at 8x8 with the same shape, then checked again at 32x32 (busy pictures, like a font and a streaky wall, can blur to the same 8x8), and written as a PNG with the PS2's half-strength alpha doubled. Textures under 16 pixels are left alone. Running it again after dumping more levels adds their matches.
 
 ## Credits
 

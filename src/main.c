@@ -1042,6 +1042,28 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
             return 1;
         }
     }
+    {
+        /* The Acclaim and Z-Axis logos and the intro, for "Skip intro
+         * movies" ([game] skip_intros). The menu background and the level
+         * movies still play. */
+        extern void xbox_PathSetIntroMovies(const char *names);
+        extern void xbox_PathSetIntroSkipByPress(int on);
+        xbox_PathSetIntroMovies("AKA.BIK;Z-AXIS.BIK;INTRO.BIK");
+        /* A missing movie is a disc error here, so each is skipped the
+         * way a player would: Start, once it is playing. */
+        xbox_PathSetIntroSkipByPress(1);
+        {
+            /* The camera hook (sub_001003C2) widens to any aspect and
+             * takes a field of view. */
+            extern void xbox_FramebufferSetWideOptions(int any_aspect, int fov);
+            xbox_FramebufferSetWideOptions(1, 1);
+        }
+        {
+            /* [game] skip_intros has to be known before the first logo. */
+            extern void xbox_FramebufferSettingsLoad(void);
+            xbox_FramebufferSettingsLoad();
+        }
+    }
     ar_launcher();
 
     /* Step 2: Initialize Xbox memory layout */

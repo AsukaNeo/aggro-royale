@@ -12,7 +12,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 add_compile_definitions(WIN32_LEAN_AND_MEAN NOMINMAX)
 
 set(XBOXRECOMP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../xboxrecomp" CACHE PATH
-    "Path to the xboxrecomp toolkit (v0.16.0 with patches/ applied)")
+    "Path to the xboxrecomp toolkit (v0.18.0 with patches/ applied)")
 add_subdirectory(${XBOXRECOMP_DIR} ${CMAKE_BINARY_DIR}/xboxrecomp)
 
 # ── The game ────────────────────────────────────────────────────
@@ -35,6 +35,9 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_SOURCE_DIR}/src/recomp
     ${XBOXRECOMP_DIR}/include
+    # recomp_types.h, which the lifted code includes: a fresh lift
+    # writes none, so a build from build.bat takes the toolkit's.
+    ${XBOXRECOMP_DIR}/templates/runtime
 )
 target_link_libraries(${PROJECT_NAME} PRIVATE
     xboxrecomp
@@ -107,3 +110,11 @@ if(MSVC)
     # tools/zaxis_port.py computes them.
     target_compile_options(aggro_setup PRIVATE /fp:precise /W3)
 endif()
+
+# ── Texture pack tools ──────────────────────────────────────────
+
+# ddsdecode.exe decodes one mip of a DDS (BC7 included) to a PNG on the GPU,
+# for tools/pcsx2_texpack.py, which turns a PCSX2 pack for the PS2 version
+# into one of ours. A console tool, not part of the game.
+add_executable(ddsdecode tools/ddsdecode.cpp)
+target_link_libraries(ddsdecode PRIVATE d3d11 d3dcompiler windowscodecs ole32)

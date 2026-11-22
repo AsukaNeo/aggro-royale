@@ -439,19 +439,27 @@ void sub_00050050(void)
 /* sub_001003C2: D3DXMatrixPerspectiveFovLH(out, fovy, aspect, zn, zf),
  * stdcall. The game's cameras (sub_000C3D80, sub_000C3EE0) pass a fixed
  * aspect of 1.33 and the game never reads the console's 16:9 setting, so it
- * renders 4:3 only. With widescreen on ([display] widescreen, which also
- * shows the frame at 16:9), the 4:3 aspect becomes 16:9: fovy is vertical,
- * so the view widens at the sides (Hor+) and the 640x480 frame is drawn
- * anamorphic, which the window stretches back out. Other aspects pass
- * through. */
+ * renders 4:3 only. With widescreen on ([display] widescreen and aspect,
+ * which also show the frame at 16:9, 16:10 or 21:9), the 4:3 aspect becomes
+ * the window's: fovy is vertical, so the view widens at the sides (Hor+) and
+ * the 640x480 frame is drawn anamorphic, which the window stretches back
+ * out. The field of view option ([display] fov, percent) widens fovy too,
+ * keeping the aspect. Other aspects (not the cameras) pass through. */
 extern int xbox_FramebufferWindowWidescreen(void);
+extern float xbox_FramebufferWindowAspect(void);
+extern int xbox_FramebufferWindowFov(void);
 extern void sub_001003C2_gen(void);
 void sub_001003C2(void)
 {
-    if (xbox_FramebufferWindowWidescreen()) {
-        float aspect = MEMF(g_esp + 12);
-        if (aspect > 1.32f && aspect < 1.34f)
-            MEMF(g_esp + 12) = aspect * (16.0f / 9.0f) / (4.0f / 3.0f);
+    float aspect = MEMF(g_esp + 12);
+    if (aspect > 1.32f && aspect < 1.34f) {
+        int fov = xbox_FramebufferWindowFov();
+        if (xbox_FramebufferWindowWidescreen())
+            MEMF(g_esp + 12) = xbox_FramebufferWindowAspect();
+        if (fov > 0) {
+            float fovy = MEMF(g_esp + 8);
+            MEMF(g_esp + 8) = 2.0f * atanf(tanf(fovy * 0.5f) * (1.0f + fov / 100.0f));
+        }
     }
     sub_001003C2_gen();
 }
