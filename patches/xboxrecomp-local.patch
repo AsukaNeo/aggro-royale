@@ -3287,7 +3287,7 @@ index b6e73e0..d4fc89a 100644
 +    fprintf(stderr, "\n"); fflush(stderr);
 +}
 diff --git a/src/kernel/kernel_file.c b/src/kernel/kernel_file.c
-index e9d974c..52b59aa 100644
+index e9d974c..e498680 100644
 --- a/src/kernel/kernel_file.c
 +++ b/src/kernel/kernel_file.c
 @@ -403,8 +403,13 @@ NTSTATUS __stdcall xbox_NtCreateFile(
@@ -3306,6 +3306,57 @@ index e9d974c..52b59aa 100644
          if (FileAttributes & XBOX_FILE_ATTRIBUTE_READONLY)
              flags_and_attrs |= FILE_ATTRIBUTE_READONLY;
          DWORD access = xbox_access_to_win32(DesiredAccess);
+@@ -872,19 +877,23 @@ typedef struct {
+     HANDLE file_handle;
+     HANDLE find_handle;
+     BOOL   first_done;
++    ULONGLONG last_use;          /* s_dir_clock when last looked up */
+     WIN32_FIND_DATAW find_data;
+ } DIR_CONTEXT;
+ 
+ static DIR_CONTEXT s_dir_contexts[MAX_DIR_CONTEXTS];
+ static CRITICAL_SECTION s_dir_cs;
+ static BOOL s_dir_cs_init = FALSE;
++static ULONGLONG s_dir_clock;
+ 
+ static DIR_CONTEXT* find_or_create_dir_context(HANDLE FileHandle, BOOL create)
+ {
++    int oldest = 0;
+     if (!s_dir_cs_init) { InitializeCriticalSection(&s_dir_cs); s_dir_cs_init = TRUE; }
+     EnterCriticalSection(&s_dir_cs);
+     for (int i = 0; i < MAX_DIR_CONTEXTS; i++) {
+         if (s_dir_contexts[i].file_handle == FileHandle && s_dir_contexts[i].find_handle != NULL) {
++            s_dir_contexts[i].last_use = ++s_dir_clock;
+             LeaveCriticalSection(&s_dir_cs);
+             return &s_dir_contexts[i];
+         }
+@@ -894,12 +903,25 @@ static DIR_CONTEXT* find_or_create_dir_context(HANDLE FileHandle, BOOL create)
+         if (s_dir_contexts[i].find_handle == NULL) {
+             s_dir_contexts[i].file_handle = FileHandle;
+             s_dir_contexts[i].first_done = FALSE;
++            s_dir_contexts[i].last_use = ++s_dir_clock;
+             LeaveCriticalSection(&s_dir_cs);
+             return &s_dir_contexts[i];
+         }
++        if (s_dir_contexts[i].last_use < s_dir_contexts[oldest].last_use)
++            oldest = i;
+     }
++    /* Full: a title that abandons searches without closing their directory
++     * (Def Jam's profile list, upstream #271) fills the table, and every
++     * later search failed. The least recently used one is given up. */
++    fprintf(stderr, "[KERNEL] directory search table full: dropping the oldest search\n");
++    if (s_dir_contexts[oldest].find_handle != INVALID_HANDLE_VALUE)
++        FindClose(s_dir_contexts[oldest].find_handle);
++    s_dir_contexts[oldest].find_handle = NULL;
++    s_dir_contexts[oldest].file_handle = FileHandle;
++    s_dir_contexts[oldest].first_done = FALSE;
++    s_dir_contexts[oldest].last_use = ++s_dir_clock;
+     LeaveCriticalSection(&s_dir_cs);
+-    return NULL;
++    return &s_dir_contexts[oldest];
+ }
+ 
+ /* A closed directory handle takes its enumeration with it. Host handle values
 diff --git a/src/kernel/kernel_guest_cpu.c b/src/kernel/kernel_guest_cpu.c
 index 299dd69..8ea8e86 100644
 --- a/src/kernel/kernel_guest_cpu.c
