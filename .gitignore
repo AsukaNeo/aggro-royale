@@ -42,3 +42,6 @@ build-status.txt
 *.stderr
 # ./run.sh output
 logs/
+
+# THPS2X bring-up caches
+tools/thps2x/__pycache__/

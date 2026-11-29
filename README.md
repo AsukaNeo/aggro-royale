@@ -13,6 +13,9 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-lightgrey">
 </p>
 
+> [!IMPORTANT]
+> **You're on the `thps2x-levels` side branch.** It adds an experiment on top of the main release: *Tony Hawk's Pro Skater 2x*'s Hangar as an *Aggressive Inline* level. See [tools/thps2x/README.md](tools/thps2x/README.md). For the regular game, use `main`.
+
 > [!NOTE]
 > **Beta.** The game plays from start to finish on the GPU renderer. Expect rough edges, especially in the optional added levels, and please [report problems](https://github.com/AsukaNeo/aggro-royale/issues).
 
