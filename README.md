@@ -79,7 +79,7 @@ For testing, `./run.sh <name>` runs the build with its log in `logs/<name>.log` 
 
 ## Controls
 
-Any Xbox-style controller works and plays as player 1. On the keyboard: **Enter** = Start, **Z X C V** = A B X Y, **WASD** to move, **arrow keys** for the d-pad.
+Any Xbox-style controller works and plays as player 1, and so do the DualShock 4 and DualSense. On the keyboard: **Enter** = Start, **Z X C V** = A B X Y, **WASD** to move, **arrow keys** for the d-pad.
 
 | Key | Action |
 |---|---|
@@ -103,11 +103,11 @@ Press **F10**, or **Back+Start** on the pad, at any time. The settings sit under
 
 **Graphics**: the **renderer** (Direct3D 11 or the console's own way), **render resolution** up to 4x the Xbox's, changed while you play, **anisotropic filtering** up to 16x, **sharpening** (AMD FidelityFX CAS), **FXAA**, a **shader** (RetroArch presets through [librashader](https://github.com/SnowflakePowered/librashader), with three CRT looks and AMD FSR included), and the filter used to scale the picture.
 
-**Controls**: **rumble**, an extra **stick dead zone** for worn sticks, and **square stick**, which stretches a modern pad's diagonals to the corners the way the original Xbox pad reached them.
+**Controls**: **rumble**, an extra **stick dead zone** for worn sticks, **square stick**, which stretches a modern pad's diagonals to the corners the way the original Xbox pad reached them, and **PlayStation pads**: DualShock 4 and DualSense work directly, by USB or Bluetooth, with rumble (Auto, the default, ignores them while an Xbox pad, Steam Input or DS4Windows is connected, so one pad never counts twice). The PS button opens the settings menu.
 
 **Mods**: your **texture packs**, each switched on or off as you play, **Dump textures** and **Open texture packs folder** (see [Texture packs](#texture-packs)).
 
-**System**: **pause in background** (the game and its sound stop while the window is in the background or minimised), **skip intro movies** (straight to the title screen), **screenshot**, **save settings** and **exit**.
+**System**: **master volume**, **pause in background** (the game and its sound stop while the window is in the background or minimised), **skip intro movies** (straight to the title screen), **screenshot**, **save settings** and **exit**.
 
 The display changes wait for "Apply display changes", as in Windows' own display settings, and settings that only take effect when the game starts offer a restart. Everything is saved in `aggroroyale.ini` next to the exe:
 
