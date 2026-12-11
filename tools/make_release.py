@@ -36,7 +36,7 @@ DIST = os.path.join(ROOT, "dist")
 DEFAULT_INI = """; Aggro Royale settings. F10 (or Back+Start on a controller) opens the
 ; settings menu, which changes these and can save them.
 [display]
-; renderer: gpu (Direct3D 11) or software. render_scale (1-4, x 640x480)
+; renderer: gpu (Direct3D 11) or software. render_scale (1-8, x 640x480)
 ; and widescreen (1 = 16:9) take effect at the next start.
 renderer=gpu
 render_scale=2
