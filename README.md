@@ -13,6 +13,13 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-lightgrey">
 </p>
 
+<p align="center">
+  <a href="https://github.com/AsukaNeo/aggro-royale/releases/latest"><b>Download</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/AsukaNeo/aggro-royale/issues">Report a bug</a>
+  &nbsp;·&nbsp; <a href="#more-ports">More ports</a>
+  &nbsp;·&nbsp; <a href="https://ko-fi.com/asukaneo">Support on Ko-fi</a>
+</p>
+
 > [!NOTE]
 > **Beta.** The game plays from start to finish on the GPU renderer. Expect rough edges, especially in the optional added levels, and please [report problems](https://github.com/AsukaNeo/aggro-royale/issues).
 
@@ -141,6 +148,28 @@ A texture pack made for PCSX2 (the PS2 version, SLUS-20327) can be converted. It
 3. Start the game and switch the pack on in the Mods tab.
 
 Each Xbox texture is matched to the pack image that looks the same at 8x8 with the same shape, then checked again at 32x32 (busy pictures, like a font and a streaky wall, can blur to the same 8x8), and written as a PNG with the PS2's half-strength alpha doubled. Textures under 16 pixels are left alone. Running it again after dumping more levels adds their matches.
+
+## More ports
+
+The other Xbox games I've recompiled to run natively on Windows. Each one
+needs your own copy of the game.
+
+| Port | Plays |
+|---|---|
+| [Exonerated](https://github.com/AsukaNeo/Exonerated) | *Deathrow* |
+| [Famous Biker 2](https://github.com/AsukaNeo/famous-biker-2) | *Dave Mirra Freestyle BMX 2* |
+| [BMX After Dark](https://github.com/AsukaNeo/bmx-after-dark) | *BMX XXX* |
+| [AgesGT Offline](https://github.com/AsukaNeo/agesgt-offline) | *Sega GT Online* |
+| [Titanium Legion](https://github.com/AsukaNeo/titanium-legion) | *Steel Battalion* (pre-alpha, not playable yet) |
+
+All of them, new ones included, are listed at
+[github.com/AsukaNeo](https://github.com/AsukaNeo). In the game,
+**Settings > About** has the same links.
+
+## Support
+
+If you'd like to support this and the other ports, you can buy me a coffee on
+[Ko-fi](https://ko-fi.com/asukaneo).
 
 ## Credits
 
