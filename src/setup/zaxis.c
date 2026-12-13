@@ -618,9 +618,15 @@ static int mati_dm2(Ctx *c, Chunk *k)
     for (s = 0; s < stages; s++) {
         uint32_t *t = &w[11 + 7 * s];
         if (t[4]) {
-            uint32_t flags = t[0] & 0xFF, blend = (t[0] >> 8) & 0xF;
+            /* BMX 2's stage word 0: bits 10-11 / 12-13 address mode U / V
+             * (1 = clamp), 0x20 = alpha blend (sub_000A8240); bits 8-11 are
+             * not a blend -- read as one, every clamped panorama and logo
+             * came out subtractive (mode 4). Here: [1 | blend << 16, clamp
+             * U/V in word 1 bits 0/1]; blend 5 = alpha blend. */
+            uint32_t clamp = (((t[0] >> 10) & 3) == 1) | (((t[0] >> 12) & 3) == 1) << 1;
+            uint32_t blend = t[0] & 0x20 ? 5 : 0;
+            t[1] = (t[1] & ~0xFFu) | (t[0] & 0x1C) | clamp;
             t[0] = 1 | (blend << 16);
-            t[1] |= flags;
             t[2] &= 0xFFFF0000u;
             t[5] = 1;
             t[6] = 1;

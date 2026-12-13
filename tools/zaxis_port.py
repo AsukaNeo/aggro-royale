@@ -297,8 +297,12 @@ def mati_xxx(tag, body):
 def stage_dm2(s):
     if not s[4]:
         return s                            # no texture: as it was
-    flags, blend = s[0] & 0xFF, (s[0] >> 8) & 0xF
-    return [1 | (blend << 16), s[1] | flags, s[2] & 0xFFFF0000, s[3], s[4], 1, 1]
+    # BMX 2's word 0: bits 10-11 / 12-13 address mode U / V (1 = clamp),
+    # 0x20 = alpha blend (sub_000A8240). Bits 8-11 are not a blend: read as
+    # one, clamped panoramas and logos came out subtractive (mode 4).
+    clamp = (((s[0] >> 10) & 3) == 1) | (((s[0] >> 12) & 3) == 1) << 1
+    blend = 5 if s[0] & 0x20 else 0
+    return [1 | (blend << 16), (s[1] & ~0xFF) | (s[0] & 0x1C) | clamp, s[2] & 0xFFFF0000, s[3], s[4], 1, 1]
 
 
 def mati(tag, body):
