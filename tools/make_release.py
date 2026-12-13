@@ -36,9 +36,10 @@ DIST = os.path.join(ROOT, "dist")
 DEFAULT_INI = """; Aggro Royale settings. F10 (or Back+Start on a controller) opens the
 ; settings menu, which changes these and can save them.
 [display]
-; renderer: gpu (Direct3D 11) or software. render_scale (1-8, x 640x480)
+; renderer: vulkan (the default; Direct3D 11 if Vulkan won't start), gpu
+; (Direct3D 11) or software. render_scale (1-8, x 640x480)
 ; and widescreen (1 = 16:9) take effect at the next start.
-renderer=gpu
+renderer=vulkan
 render_scale=2
 widescreen=1
 vsync=1
@@ -121,6 +122,8 @@ def allow_list(game_exe, setup_exe):
         "licenses/xboxrecomp-LICENSE.txt": os.path.join(TOOLKIT, "LICENSE"),
         "licenses/xboxrecomp-NOTICE.txt": os.path.join(TOOLKIT, "NOTICE"),
         "licenses/LGPL-2.1.txt": os.path.join(TOOLKIT, "LICENSES", "LGPL-2.1.txt"),
+        # glslang is linked in for the Vulkan renderer (xboxrecomp NOTICE).
+        "licenses/glslang-LICENSE.txt": os.path.join(ROOT, "licenses", "glslang-LICENSE.txt"),
         "librashader.dll": os.path.join(lib, "librashader.dll"),
         "licenses/librashader-LICENSE.txt": os.path.join(lib, "LICENSE.md"),
         "licenses/librashader-SOURCE.txt": os.path.join(lib, "SOURCE.txt"),

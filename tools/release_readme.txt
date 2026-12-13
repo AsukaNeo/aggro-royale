@@ -50,8 +50,9 @@ SETTINGS
     These wait for "Apply display changes".
   - The game draws on your graphics card at twice the Xbox's resolution, in
     widescreen. Frame generation adds frames up to your display's refresh
-    rate. If the picture is wrong on your graphics card, choose Renderer:
-    Software.
+    rate. It uses Vulkan, and Direct3D 11 if Vulkan won't start. If the
+    picture is wrong on your graphics card, choose Renderer: GPU (Direct3D
+    11), or Software.
   - Shader, on the Graphics tab: RetroArch presets over the finished picture.
     crt-lottes, crt-lottes-fast and crt-hyllian give a CRT look; fsr is AMD's
     upscaler. Off by default; see shaders\README.txt.

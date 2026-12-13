@@ -158,7 +158,9 @@ static void ar_default_env(void)
         if (!getenv(defaults[i][0]))
             _putenv_s(defaults[i][0], defaults[i][1]);
 
-    /* The renderer: the GPU back end unless [display] renderer=software.
+    /* The renderer: the GPU back end, Vulkan unless [display] renderer=gpu
+     * picks Direct3D 11 (the back end falls back to Direct3D 11 itself if
+     * Vulkan won't start), or the CPU with renderer=software.
      * Settled here, before anything asks, because the back end is chosen
      * once. The ini is the one the window reads (fb_present.c): RECOMP_INI,
      * then the working directory, then beside the exe. AR_PB_BACKEND_SET
@@ -186,8 +188,10 @@ static void ar_default_env(void)
                 strncat(ini, "\\aggroroyale.ini", sizeof ini - strlen(ini) - 1);
             }
         }
-        GetPrivateProfileStringA("display", "renderer", "gpu", val, sizeof val, ini);
-        _putenv_s("RECOMP_PB_BACKEND", _stricmp(val, "software") ? "d3d11" : "cpu");
+        GetPrivateProfileStringA("display", "renderer", "vulkan", val, sizeof val, ini);
+        _putenv_s("RECOMP_PB_BACKEND", !_stricmp(val, "software") ? "cpu"
+                                       : !_stricmp(val, "gpu") || !_stricmp(val, "d3d11")
+                                       ? "d3d11" : "vulkan");
         _putenv_s("AR_PB_BACKEND_SET", "1");
 
         /* [display] frame_rate: the game's frame rate, 60 (the console's)
@@ -725,8 +729,10 @@ static void ar_launcher(void)
     if (!on)
         return;
     xbox_LauncherRun(AR_VERSION);
-    if (getenv("AR_PB_BACKEND_SET"))
-        _putenv_s("RECOMP_PB_BACKEND", xbox_FramebufferWindowGpu() ? "d3d11" : "cpu");
+    if (getenv("AR_PB_BACKEND_SET")) {
+        int gpu = xbox_FramebufferWindowGpu();      /* 0 software, 1 D3D11, 2 Vulkan */
+        _putenv_s("RECOMP_PB_BACKEND", gpu == 2 ? "vulkan" : gpu ? "d3d11" : "cpu");
+    }
 }
 
 /* ── Forward declarations ──────────────────────────────────── */

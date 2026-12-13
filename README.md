@@ -41,7 +41,7 @@ For the first time since 2002, you can play **new levels** in *Aggressive Inline
 ## Status
 
 - ✅ Career, challenges and Free Skate, menus, audio, controller with rumble, keyboard
-- ✅ GPU renderer (Direct3D 11) in widescreen, with the render resolution adjustable while you play
+- ✅ GPU renderer (Vulkan, or Direct3D 11) in widescreen, with the render resolution adjustable while you play
 - ✅ Optional frame generation up to your display's refresh rate (120 Hz and up)
 - ✅ Everything unlocked from a fresh save (can be turned off), and saves kept next to the game
 - ✅ A settings menu laid out like a PC game's own: windowed, borderless or fullscreen at your monitor's resolutions (see [Settings](#settings))
@@ -79,7 +79,7 @@ You need [Build Tools for Visual Studio 2022](https://visualstudio.microsoft.com
    ```
 2. Put your game in `aggro-royale/game` (`default.xbe` and its `media` folder).
 3. In Git Bash, in `aggro-royale`: `./lift.sh` turns the game's code into C in `src/recomp/gen/`. It is made from your copy and never committed.
-4. `cmake -S . -B build -A x64`, then `cmake --build build --config Release`.
+4. `cmake -S . -B build -A x64`, then `cmake --build build --config Release`. The Vulkan SDK isn't needed: without it, the first configure downloads the Vulkan headers and glslang.
 5. Run `build/Release/aggro_setup.exe`, then `build/Release/aggro_royale.exe`.
 
 For testing, `./run.sh <name>` runs the build with its log in `logs/<name>.log` and lists any crashes or missing functions it hit. The other scripts are described in [tools/README.md](tools/README.md).
@@ -108,7 +108,7 @@ Press **F10**, or **Back+Start** on the pad, at any time. The settings sit under
 - **Resolution**: every resolution your monitor offers, at its highest refresh rate. After a change the game asks whether to keep it, and goes back by itself after 15 seconds.
 - **VSync**, **Scale** (fit, integer or stretch), **Widescreen** with its **Aspect ratio** (16:9, 16:10 or 21:9 ultrawide; menus stay 4:3 and the HUD keeps to the screen edges), **Field of view** (up to 40% wider than the game's own), **Frame generation** and an **FPS counter**.
 
-**Graphics**: the **renderer** (Direct3D 11 or the console's own way), **render resolution** up to 4x the Xbox's, changed while you play, **anisotropic filtering** up to 16x, **sharpening** (AMD FidelityFX CAS), **FXAA**, a **shader** (RetroArch presets through [librashader](https://github.com/SnowflakePowered/librashader), with three CRT looks and AMD FSR included), and the filter used to scale the picture.
+**Graphics**: the **renderer** (Vulkan, the default, or Direct3D 11 on the GPU, or the console's own way), **render resolution** up to 4x the Xbox's, changed while you play, **anisotropic filtering** up to 16x, **sharpening** (AMD FidelityFX CAS), **FXAA**, a **shader** (RetroArch presets through [librashader](https://github.com/SnowflakePowered/librashader), with three CRT looks and AMD FSR included), and the filter used to scale the picture.
 
 **Controls**: **rumble**, an extra **stick dead zone** for worn sticks, **square stick**, which stretches a modern pad's diagonals to the corners the way the original Xbox pad reached them, and **PlayStation pads**: DualShock 4 and DualSense work directly, by USB or Bluetooth, with rumble (Auto, the default, ignores them while an Xbox pad, Steam Input or DS4Windows is connected, so one pad never counts twice). The PS button opens the settings menu.
 
