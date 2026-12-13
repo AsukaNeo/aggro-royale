@@ -312,6 +312,11 @@ def mati(tag, body):
     w[6] = surface_bmx(w[6], w[15])
     for k in range(min(w[10], 4)):
         w[11 + 7 * k: 18 + 7 * k] = stage_dm2(w[11 + 7 * k: 18 + 7 * k])
+    # BMX 2's decals (logos laid on boards) have stage word 3 0x14xxxxxx and
+    # lie on the board's own plane; drawn opaque they lose to it. Alpha blend
+    # (5) draws them after the opaque pass, over the board.
+    if w[10] and w[14] >> 24 == 0x14:
+        w[11] = 1 | (5 << 16)
     return struct.pack('<40I', w[0], w[15], *w[1:])
 
 

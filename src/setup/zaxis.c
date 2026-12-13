@@ -632,6 +632,11 @@ static int mati_dm2(Ctx *c, Chunk *k)
             t[6] = 1;
         }
     }
+    /* BMX 2's decals (logos laid on boards) have stage word 3 0x14xxxxxx
+     * and lie on the board's own plane; drawn opaque they lose to it. Alpha
+     * blend (5) draws them after the opaque pass, over the board. */
+    if (w[10] && w[14] >> 24 == 0x14)
+        w[11] = 1 | (5u << 16);
     p = rewrite(c, k, 160);
     put32(p, w[0]);
     put32(p + 4, w[15]);
