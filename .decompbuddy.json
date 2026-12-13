@@ -1,0 +1,5 @@
+{
+  "title": "Aggressive Inline (Aggro Royale)",
+  "description": "Aggro Royale is Aggressive Inline for the original Xbox, recompiled to run natively on Windows: no emulator. The career, challenges and Free Skate play start to finish at 60 fps, with Vulkan or Direct3D 11 rendering, high resolutions, SMAA and FSR 1, RetroArch shaders and controller or keyboard. If you own Dave Mirra Freestyle BMX 2 or BMX XXX too, their levels and music can be imported as bonus parks.",
+  "install_notes": "Needs your own Aggressive Inline for the original Xbox, the North American release (version 1), as a disc image (.iso) or its files (default.xbe and the media folder). Unzip the release anywhere outside Program Files and run aggro_setup.exe: it finds games sitting next to it, or point each row at a folder or disc image. Dave Mirra Freestyle BMX 2 and BMX XXX are optional, for the bonus levels. Then start aggro_royale.exe. Needs 64-bit Windows 10 or 11 and a graphics card with Vulkan 1.3 or Direct3D 11."
+}

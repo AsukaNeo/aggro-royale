@@ -14,6 +14,11 @@
 </p>
 
 <p align="center">
+  <a href="https://decompbuddy.com/games/aggressive-inline-aggro-royale-xbox"><img alt="Listed on Decomp Buddy" src="https://decompbuddy.com/badge.svg"></a>
+  <a href="https://decompbuddy.com/games/aggressive-inline-aggro-royale-xbox?install"><img alt="Install With Decomp Buddy" src="https://decompbuddy.com/install-button.svg"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/AsukaNeo/aggro-royale/releases/latest"><b>Download</b></a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
   &nbsp;·&nbsp; <a href="https://github.com/AsukaNeo/aggro-royale/issues/new/choose">Report a bug</a>
