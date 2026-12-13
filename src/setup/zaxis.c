@@ -1211,6 +1211,23 @@ static void start_template(Ctx *c, const char *ai_dir, Chunk *marker, Chunk *obj
     }
     if (!got)
         fail(c, "Aggressive Inline's Movie Lot has no start marker.");
+    /* The marker is a 1.6 m box with no texture: in a BMX 2 level it stood
+     * at the start as a flat white cube. Only its header's bounds place the
+     * start, so its vertices are all moved to one point and it draws
+     * nothing. */
+    for (i = 0; i < marker->kids.n; i++) {
+        Chunk *part = &marker->kids.v[i];
+        if (!is(part, "TGPT") || !part->cont)
+            continue;
+        for (j = 0; j < part->kids.n; j++) {
+            Chunk *vp = &part->kids.v[j];
+            if (is(vp, "TGVP") && !vp->cont) {
+                uint8_t *z = (uint8_t *)alloc(c, vp->size);
+                memset(z, 0, vp->size);
+                vp->data = z;
+            }
+        }
+    }
     snprintf(path, sizeof path, "%s\\media\\assets\\levels\\MOVIE\\Movie.INS", ai_dir);
     d = read_host(c, path, &n);
     read_form(c, d, n, "Movie.INS", &ins);

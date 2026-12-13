@@ -503,6 +503,11 @@ def start_template():
     geo, _ = read_form(AI_TEMPLATE + '.GEO')
     marker = next(c for c in geo if c[0] == b'TGEO' and any(
         t == b'TGHD' and struct.unpack_from('<I', b, 60)[0] == START_GEO for t, b in c[1]))
+    # The marker is a 1.6 m box with no texture: in a BMX 2 level it stood at
+    # the start as a flat white cube. Only its header's bounds place the
+    # start, so its vertices are all moved to one point and it draws nothing.
+    marker = (marker[0], [(t, [(pt, bytes(len(pb)) if pt == b'TGVP' else pb) for pt, pb in b]
+                           if t == b'TGPT' else b) for t, b in marker[1]])
     ins, _ = read_form(AI_TEMPLATE + '.INS')
     obj = next(c for c in ins if c[0] == b'TGIN' and any(
         t == b'TGIH' and struct.unpack_from('<I', b, 60)[0] == START_GEO for t, b in c[1]))
