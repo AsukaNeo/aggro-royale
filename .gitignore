@@ -42,3 +42,5 @@ build-status.txt
 *.stderr
 # ./run.sh output
 logs/
+# test runs: the virtual Xbox disk the game creates beside a dev build
+/data/

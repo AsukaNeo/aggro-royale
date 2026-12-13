@@ -16,7 +16,7 @@
     "Windows"
   ],
   "toolchain": "Xboxrecomp",
-  "approach": "Static recompilation of the XBE to C with xboxrecomp; NV2A pushbuffers drawn by a Direct3D 11 back end in widescreen, CPU rasteriser as fallback",
+  "approach": "Static recompilation of the XBE to C with xboxrecomp; NV2A pushbuffers drawn on the GPU by a Vulkan back end (Direct3D 11 as fallback) in widescreen at up to 8x resolution, CPU rasteriser as last resort",
   "maintainers": [
     {
       "name": "AsukaNeo",
@@ -32,6 +32,9 @@
   "tags": [
     "widescreen",
     "frame-generation",
+    "upscaling",
+    "shaders",
+    "launcher",
     "mods",
     "level-import"
   ],
@@ -41,5 +44,5 @@
     "Testing on more graphics cards",
     "Linux / Steam Deck build"
   ],
-  "notes": "Plays start to finish: career, challenges and Free Skate. GPU renderer (Direct3D 11) in widescreen with live render resolution, optional frame generation, everything unlocked on a fresh save, saves beside the game. A setup builds it with your own North American copy and, if you own them, adds the 18 levels of Dave Mirra Freestyle BMX 2 and BMX XXX to Free Skate and both soundtracks. Next: grind feel and fall-through spots on the added levels, the level-up glow."
+  "notes": "Version 1.0. Plays start to finish: career, challenges and Free Skate. Vulkan renderer by default (Direct3D 11 as fallback) in widescreen at up to 8x render resolution, HUD and menu art upscaled with Super-xBR, SMAA, FSR 1 and RetroArch shaders, optional frame generation, everything unlocked on a fresh save, saves beside the game. A setup builds it with your own North American copy and, if you own them, adds the 18 levels of Dave Mirra Freestyle BMX 2 and BMX XXX to Free Skate and both soundtracks. Next: grind feel and fall-through spots on the added levels, the level-up glow."
 }

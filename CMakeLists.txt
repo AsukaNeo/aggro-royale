@@ -82,6 +82,7 @@ set(AR_TITLE_MARK "${CMAKE_CURRENT_SOURCE_DIR}/assets/asukaneo-mark.png")
 # 0,9,1,0 and "dev" is 0,0,0,0.
 set(AR_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/aggro-royale.ico")
 set(AR_THEME "${CMAKE_CURRENT_SOURCE_DIR}/assets/aggro-royale-theme.txt")
+set(AR_DEFAULTS "${CMAKE_CURRENT_SOURCE_DIR}/assets/aggro-royale-defaults.ini")
 set(AR_VERSION_RC "0,0,0,0")
 if(AR_VERSION MATCHES "([0-9]+)\\.([0-9]+)\\.([0-9]+)")
     set(AR_VERSION_RC "${CMAKE_MATCH_1},${CMAKE_MATCH_2},${CMAKE_MATCH_3},0")

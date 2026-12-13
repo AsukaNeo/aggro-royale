@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setting it up and common questions
+    url: https://github.com/AsukaNeo/aggro-royale#setting-it-up
+    about: The supported release, the setup, settings and saves.

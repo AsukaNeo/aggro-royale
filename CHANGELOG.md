@@ -1,0 +1,79 @@
+# Changelog
+
+What changed in each download. The [Releases](https://github.com/AsukaNeo/aggro-royale/releases)
+page has the zips.
+
+## 1.0.0 (2026-12-13)
+
+The first full release. Everything since 0.9.3-beta:
+
+- **Vulkan is the default renderer.** It needs a little less of the CPU
+  than Direct3D 11, which helps on lower-spec PCs, and it's the way
+  towards Linux. Direct3D 11 is still under Settings > Graphics >
+  Renderer (`renderer=gpu` in the ini), and the game falls back to it if
+  Vulkan won't start. An ini that already says `renderer=gpu`, as every
+  ini from a 0.9 release does, keeps Direct3D 11.
+- **New menus.** The title card is a row of buttons, and the settings are
+  a sidebar of categories with a description of the selected setting
+  beside it. Switches and sliders show their state at a glance, and the
+  button prompts follow what you're holding: Xbox, PlayStation or the
+  keyboard. All of AsukaNeo's ports now share this layout. An About tab
+  shows the version and links the other ports and the Ko-fi page.
+- **Render scale up to 8x** the Xbox resolution, the most the GPU allows.
+- **Sharper HUD and menus at high resolutions.** Settings > Graphics >
+  HUD and menu upscaling redraws the game's 2D art 2x or 4x larger with
+  Super-xBR, so text and icons no longer look soft at a high render
+  resolution. It's done in the background, so nothing stutters.
+- **SMAA and FSR 1.** Anti-aliasing now offers SMAA beside FXAA, and the
+  window filter adds FSR 1, AMD's upscaler.
+- **Brightness setting** on the Graphics tab, 50% to 150%.
+- **Seven more shader presets:** crt-hyllian-3d, crt-nobody,
+  crt-beans-fast, crt-newpixie-mini, scanlines, adaptive-sharpen and
+  NVIDIA NIS. All are permissively licensed.
+- **Fewer first-time stutters.** Compiled shaders are kept in a
+  `shadercache` folder next to the game (Vulkan keeps its pipelines
+  there too).
+- **Smoother frame generation.** It picks the motion for each pixel among
+  its neighbours and searches at quarter-pixel steps, so edges stay
+  sharper and the HUD stays still.
+- **Widescreen choices:** 16:9, 16:10 or 21:9, and a wider field of view.
+- **Texture packs** in a Mods tab, switched on and off as you play, with a
+  texture dump and a converter for PCSX2 packs made for the PS2 version.
+- **PlayStation pads** (DualShock 4 and DualSense, by USB or Bluetooth,
+  with rumble), **master volume**, **skip intro movies** and **square
+  stick**.
+- **Dave Mirra 2 level fixes:** clamped panoramas and logos are no
+  longer drawn subtractive, blended windows are see-through, decals show
+  on their boards, and the white box at the start point is gone.
+- **Laptops** with two graphics cards run the game on the fast one.
+- **Toolkit v0.19.0**, four fixes to how the game's code is translated
+  (from apexJCL's MIT fork), and a guard against a rare sound freeze
+  (upstream xboxrecomp PR #402).
+- **Settings are kept when you update.** The zip no longer contains
+  `aggroroyale.ini`; the game writes one with the defaults the first time
+  it starts, so unzipping a new version over the old one leaves your
+  settings alone.
+
+## 0.9.3-beta (2026-11-03)
+
+- Fully portable: saves, the Xbox's drives and caches stay in the
+  download's folder.
+- RetroArch shader presets through librashader: crt-lottes,
+  crt-lottes-fast, crt-hyllian and fsr.
+
+## 0.9.2-beta (2026-11-03)
+
+- Smoother frame pacing, including on G-Sync/FreeSync displays.
+- Refresh rate setting for Fullscreen.
+- Pause in background, on by default.
+
+## 0.9.1-beta (2026-11-01)
+
+- The settings menu laid out like a PC game's: tabs, display mode,
+  monitor and resolution with a 15-second safety net, descriptions.
+- A theme to match the logo, an icon, and DPI awareness.
+
+## 0.9.0-beta (2026-10-27)
+
+- First public build: career, challenges and Free Skate on the GPU in
+  widescreen, with the setup and the bonus levels from the BMX games.

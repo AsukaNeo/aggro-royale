@@ -13,8 +13,10 @@ src/recomp/gen copied in. This script:
   1. configures build-release/ with -DAR_RELEASE=ON (no search of this
      machine's game folders; see CMakeLists.txt) and builds it;
   2. assembles dist/AggroRoyale-<version>/ from an allow-list: the game, the
-     setup, a short player README, a default aggroroyale.ini, the shader
-     presets and librashader, the licences;
+     setup, a short player README, the shader presets and librashader,
+     the licences (no aggroroyale.ini: the exe writes one from its linked
+     defaults, assets/aggro-royale-defaults.ini, so an update unzipped over
+     an older copy keeps the player's settings);
   3. zips it, then checks the zip holds exactly the allow-list, no game files,
      and no piece of any --xbe (the games' own programs) inside either exe.
 
@@ -32,46 +34,6 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 TOOLKIT = os.path.abspath(os.path.join(ROOT, "..", "xboxrecomp"))
 BUILD = os.path.join(ROOT, "build-release")
 DIST = os.path.join(ROOT, "dist")
-
-DEFAULT_INI = """; Aggro Royale settings. F10 (or Back+Start on a controller) opens the
-; settings menu, which changes these and can save them.
-[display]
-; renderer: vulkan (the default; Direct3D 11 if Vulkan won't start), gpu
-; (Direct3D 11) or software. render_scale (1-8, x 640x480)
-; and widescreen (1 = 16:9) take effect at the next start.
-renderer=vulkan
-render_scale=2
-widescreen=1
-vsync=1
-filter=sharp
-scale=fit
-; mode: windowed, borderless or fullscreen. monitor: \\\\.\\DISPLAY2 and so on,
-; empty for the primary. resolution: WxH for fullscreen, or desktop.
-mode=windowed
-monitor=
-resolution=desktop
-window_scale=2
-fps_counter=0
-; pause_on_focus_loss: 1 stops the game and its sound in the background.
-pause_on_focus_loss=1
-; anisotropy: 0 (the game's own) or 2-16. sharpen: 0 (off) to 100. fxaa: 0 or 1.
-anisotropy=0
-sharpen=0
-fxaa=0
-; shader: off, or a preset from the shaders folder.
-shader=off
-; frame_gen: off, blend or motion -- extra frames up to your display's refresh rate.
-frame_gen=off
-
-[input]
-rumble=1
-deadzone=0
-
-[game]
-; unlock_all: 1 = every level and unlock from a fresh career.
-unlock_all=1
-"""
-
 
 # The Shader setting: the presets in assets/shaders, and the librashader build
 # that runs them. That build is made by hand once per version and isn't kept in
@@ -116,7 +78,6 @@ def allow_list(game_exe, setup_exe):
         "aggro_royale.exe": game_exe,
         "aggro_setup.exe": setup_exe,
         "README.txt": None,                     # generated
-        "aggroroyale.ini": None,                # generated
         "licenses/AggroRoyale-LICENSE.txt": os.path.join(ROOT, "LICENSE"),
         "licenses/AggroRoyale-NOTICE.txt": os.path.join(ROOT, "NOTICE"),
         "licenses/xboxrecomp-LICENSE.txt": os.path.join(TOOLKIT, "LICENSE"),
@@ -237,8 +198,6 @@ def main():
     readme = open(os.path.join(ROOT, "tools", "release_readme.txt"), encoding="utf-8").read()
     with open(os.path.join(stage, "README.txt"), "w", encoding="utf-8", newline="\r\n") as f:
         f.write(readme.replace("{version}", version))
-    with open(os.path.join(stage, "aggroroyale.ini"), "w", encoding="utf-8", newline="\r\n") as f:
-        f.write(DEFAULT_INI)
 
     zip_path = os.path.join(DIST, name + "-windows-x64.zip")
     if os.path.exists(zip_path):

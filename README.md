@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-orange">
+  <a href="https://github.com/AsukaNeo/aggro-royale/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/AsukaNeo/aggro-royale?label=download&color=c8102e"></a>
   <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-blue">
   <img alt="Original: Xbox" src="https://img.shields.io/badge/original-Xbox-107C10">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-lightgrey">
@@ -15,13 +15,14 @@
 
 <p align="center">
   <a href="https://github.com/AsukaNeo/aggro-royale/releases/latest"><b>Download</b></a>
-  &nbsp;·&nbsp; <a href="https://github.com/AsukaNeo/aggro-royale/issues">Report a bug</a>
+  &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
+  &nbsp;·&nbsp; <a href="https://github.com/AsukaNeo/aggro-royale/issues/new/choose">Report a bug</a>
   &nbsp;·&nbsp; <a href="#more-ports">More ports</a>
   &nbsp;·&nbsp; <a href="https://ko-fi.com/asukaneo">Support on Ko-fi</a>
 </p>
 
 > [!NOTE]
-> **Beta.** The game plays from start to finish on the GPU renderer. Expect rough edges, especially in the optional added levels, and please [report problems](https://github.com/AsukaNeo/aggro-royale/issues).
+> Version 1.0. The game plays from start to finish: career, challenges and Free Skate. The optional bonus levels still have rough spots. If you hit something, please [open an issue](https://github.com/AsukaNeo/aggro-royale/issues/new/choose).
 
 ## About
 
@@ -36,7 +37,7 @@ For the first time since 2002, you can play **new levels** in *Aggressive Inline
 - Either game on its own works too, and the setup can take its extras out again
 
 > [!WARNING]
-> **The bonus features are a beta.** These levels were never designed for *Aggressive Inline*. They work because all three games share Z-Axis's engine, and they are still a lot of fun to skate around, but expect rough spots: grinds feel a little different, a few places let you fall out of the level, and there are no challenges or characters on them.
+> **The bonus features are still rough in places.** These levels were never designed for *Aggressive Inline*. They work because all three games share Z-Axis's engine, and they are still a lot of fun to skate around, but expect rough spots: grinds feel a little different, a few places let you fall out of the level, and there are no challenges or characters on them.
 
 ## Status
 
@@ -45,7 +46,7 @@ For the first time since 2002, you can play **new levels** in *Aggressive Inline
 - ✅ Optional frame generation up to your display's refresh rate (120 Hz and up)
 - ✅ Everything unlocked from a fresh save (can be turned off), and saves kept next to the game
 - ✅ A settings menu laid out like a PC game's own: windowed, borderless or fullscreen at your monitor's resolutions (see [Settings](#settings))
-- 🚧 Bonus levels and music from the BMX games (beta, see above)
+- ✅ Bonus levels and music from the BMX games (rough spots, see above)
 - 🚧 A couple of effects aren't right yet: the level-up glow, blood from falls
 - ⛔ No online play, and none planned
 
@@ -53,7 +54,7 @@ For the first time since 2002, you can play **new levels** in *Aggressive Inline
 
 - *Aggressive Inline* for the original Xbox, **North American release** (version 1), as a disc image (`.iso`) or its files (`default.xbe` and the `media` folder)
 - Optional: *Dave Mirra Freestyle BMX 2* and/or *BMX XXX* for the original Xbox (North American), the same way
-- Windows 10 or 11, 64-bit, and a graphics card with Direct3D 11
+- Windows 10 or 11, 64-bit, and a graphics card with Vulkan 1.3 or Direct3D 11
 
 ## Setting it up
 
@@ -108,7 +109,7 @@ Press **F10**, or **Back+Start** on the pad, at any time. The settings sit under
 - **Resolution**: every resolution your monitor offers, at its highest refresh rate. After a change the game asks whether to keep it, and goes back by itself after 15 seconds.
 - **VSync**, **Scale** (fit, integer or stretch), **Widescreen** with its **Aspect ratio** (16:9, 16:10 or 21:9 ultrawide; menus stay 4:3 and the HUD keeps to the screen edges), **Field of view** (up to 40% wider than the game's own), **Frame generation** and an **FPS counter**.
 
-**Graphics**: the **renderer** (Vulkan, the default, or Direct3D 11 on the GPU, or the console's own way), **render resolution** up to 4x the Xbox's, changed while you play, **anisotropic filtering** up to 16x, **sharpening** (AMD FidelityFX CAS), **FXAA**, a **shader** (RetroArch presets through [librashader](https://github.com/SnowflakePowered/librashader), with three CRT looks and AMD FSR included), and the filter used to scale the picture.
+**Graphics**: the **renderer** (Vulkan, the default, or Direct3D 11 on the GPU, or the console's own way), **render resolution** up to 8x the Xbox's, changed while you play, **anisotropic filtering** up to 16x, **HUD and menu upscaling** (the game's 2D art redrawn 2x or 4x larger with Super-xBR, so it stays sharp at high resolutions), **sharpening** (AMD FidelityFX CAS), **brightness**, **anti-aliasing** (FXAA or SMAA), a **shader** (RetroArch presets through [librashader](https://github.com/SnowflakePowered/librashader): CRT looks, scanlines, sharpening, AMD FSR and NVIDIA NIS), and the filter used to scale the picture, including AMD FSR 1.
 
 **Controls**: **rumble**, an extra **stick dead zone** for worn sticks, **square stick**, which stretches a modern pad's diagonals to the corners the way the original Xbox pad reached them, and **PlayStation pads**: DualShock 4 and DualSense work directly, by USB or Bluetooth, with rumble (Auto, the default, ignores them while an Xbox pad, Steam Input or DS4Windows is connected, so one pad never counts twice). The PS button opens the settings menu.
 
