@@ -464,6 +464,62 @@ void sub_001003C2(void)
     sub_001003C2_gen();
 }
 
+/* Practice points (practice.c), once a frame on the game's thread, from
+ * the frame function. */
+#include "practice.h"
+extern void sub_00089C70_gen(void);
+void sub_00089C70(void)
+{
+    ar_practice_frame();
+    sub_00089C70_gen();
+}
+
+/* The draw distance (Gameplay > View): sub_00035910 sets a camera up for
+ * the level, esi the camera: its far clip (into the tuning table's Camera
+ * Far Clip, which the camera reads every frame, 0x353D3) and its lens's fog
+ * start and end (+0x60, +0x64 of [[esi]+0x38]) from the level's Globals, or
+ * fixed values. Scaled here after it, so the fog moves out with the clip. */
+#include "tuning.h"
+extern void sub_00035910_gen(void);
+void sub_00035910(void)
+{
+    uint32_t cam = g_esi;
+    float k = ar_view_distance_scale();
+    sub_00035910_gen();
+    if (k > 1.0f && cam && MEM32(cam)) {
+        uint32_t lens = MEM32(MEM32(cam) + 0x38);
+        MEMF(0x1D3D90) *= k;            /* Camera: Far Clip */
+        if (lens) {
+            MEMF(lens + 0x60) *= k;     /* fog start */
+            MEMF(lens + 0x64) *= k;     /* fog end */
+        }
+        fprintf(stderr, "[VIEW] draw distance x%g: far clip %g, fog %g to %g\n", k,
+                MEMF(0x1D3D90), lens ? MEMF(lens + 0x60) : 0.0f, lens ? MEMF(lens + 0x64) : 0.0f);
+    }
+}
+
+/* The music (music.c): the playlist's songs all start on, and shuffle
+ * answers the next-song pick. sub_00075F30 starts the game's sound and
+ * builds the playlist, and sub_00077C90 is the sound code's message
+ * handler, called with message 5 (how many songs) from the pick at 0x76BEF,
+ * which returns to 0x76BF4. */
+#include "music.h"
+extern void sub_00075F30_gen(void);
+extern void sub_00077C90_gen(void);
+void sub_00075F30(void)
+{
+    sub_00075F30_gen();
+    ar_music_all_on();
+}
+
+void sub_00077C90(void)
+{
+    uint32_t ret = MEM32(g_esp);
+    sub_00077C90_gen();
+    if (ret == 0x00076BF4u)
+        ar_music_pick();
+}
+
 /* [coll] AR_COLL_PROBE=1: sub_000ACAE0, the collision query against one
  * object's collision tree (sphere, box, ray... by the shape at [esp+16]),
  * counted by shape and by hit (a nonzero return), every two seconds. A

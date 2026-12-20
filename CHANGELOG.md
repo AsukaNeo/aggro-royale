@@ -3,6 +3,34 @@
 What changed in each download. The [Releases](https://github.com/AsukaNeo/aggro-royale/releases)
 page has the zips.
 
+## Unreleased
+
+- **Every song plays.** The imported *Dave Mirra 2* and *BMX XXX* songs are
+  in the playlist from the start, beside the game's own, instead of waiting
+  to be ticked in the pause menu (Sound Options, then the right trigger,
+  where you can still switch any off).
+- **Shuffle** and **song titles** on the Gameplay tab. Shuffle plays the
+  songs in a random order, each once before any repeats. Song titles (on by
+  default) shows each song and its artist in the corner when it starts.
+- **Practice points**, on the Gameplay tab: F5, or Back and left on the
+  d-pad, keeps the spot where you are; F6, or Back and right, takes you back
+  to it, standing still and facing the same way.
+- **Draw distance**, on the Gameplay tab: the level's own, twice it or four
+  times, with the fog moved out to match.
+- **Juice drain** gains **Refills**: the meter fills back up slowly, as the
+  game's own juice cheat does.
+
+- **Gameplay tab in the settings**, everything off by default and switched
+  on or off as you play. Assists: refill empty juice instead of ending the
+  run, a slower or no juice drain, and keep your juice in a crash. Cheats:
+  perfect grind, manual and handplant, super spin and low-gravity wall ride.
+  They are kept in `aggroroyale.ini`, never in your saves.
+- **`tuning.ini`**: change any of the 405 values in the game's own tuning
+  table (gravity, jump, grind balance, camera, scoring and so on) by putting
+  them in a `tuning.ini` next to the settings. **Write tuning list** on the
+  Gameplay tab, or `aggro_royale.exe --tuning-list`, saves every entry with
+  its default and range, read from your own copy of the game.
+
 ## 1.0.0 (2026-12-13)
 
 The first full release. Everything since 0.9.3-beta:

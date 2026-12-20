@@ -27,6 +27,8 @@
 #include <xbox/xboxrecomp.h>
 #include "game_check.h"
 #include "game_import.h"
+#include "tuning.h"
+#include "music.h"
 
 /* On a laptop with two GPUs, the NVIDIA and AMD drivers read these from the
  * exe and run it on the fast one rather than the integrated chip (as MvC2
@@ -130,6 +132,30 @@ static int ar_find_game_dir(void)
 #endif
 }
 
+/* The settings file the window reads (fb_present.c): RECOMP_INI, then
+ * aggroroyale.ini in the working directory, then beside the exe. */
+static void ar_ini_path(char *ini, size_t n)
+{
+    const char *v = getenv("RECOMP_INI");
+    char dir[MAX_PATH], *slash;
+    DWORD a;
+
+    if (v && *v) {
+        snprintf(ini, n, "%s", v);
+        return;
+    }
+    if (GetCurrentDirectoryA(sizeof dir, dir)) {
+        snprintf(ini, n, "%s\\aggroroyale.ini", dir);
+        a = GetFileAttributesA(ini);
+        if (a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY))
+            return;
+    }
+    GetModuleFileNameA(NULL, dir, MAX_PATH);
+    if ((slash = strrchr(dir, '\\')) != NULL)
+        *slash = 0;
+    snprintf(ini, n, "%s\\aggroroyale.ini", dir);
+}
+
 /* The switches a playable run needs, which play.sh used to supply. Set
  * here so the exe works when started any other way; a variable already in
  * the environment wins, so play.sh, run.sh and RECOMP_X=0 still decide. */
@@ -162,32 +188,16 @@ static void ar_default_env(void)
      * picks Direct3D 11 (the back end falls back to Direct3D 11 itself if
      * Vulkan won't start), or the CPU with renderer=software.
      * Settled here, before anything asks, because the back end is chosen
-     * once. The ini is the one the window reads (fb_present.c): RECOMP_INI,
-     * then the working directory, then beside the exe. AR_PB_BACKEND_SET
-     * marks a value set here rather than by you: a copy started by "Restart
-     * now" inherits it and must read the ini again. */
+     * once. The ini is the one the window reads (ar_ini_path).
+     * AR_PB_BACKEND_SET marks a value set here rather than by you: a copy
+     * started by "Restart now" inherits it and must read the ini again. */
     if (getenv("AR_PB_BACKEND_SET")) {
         _putenv_s("RECOMP_PB_BACKEND", "");
         _putenv_s("AR_PB_BACKEND_SET", "");
     }
     if (!getenv("RECOMP_PB_BACKEND")) {
-        char ini[MAX_PATH], val[32], *slash;
-        const char *v = getenv("RECOMP_INI");
-        DWORD a;
-        ini[0] = 0;
-        if (v && *v)
-            snprintf(ini, sizeof ini, "%s", v);
-        else {
-            if (GetCurrentDirectoryA(sizeof ini, ini))
-                strncat(ini, "\\aggroroyale.ini", sizeof ini - strlen(ini) - 1);
-            a = GetFileAttributesA(ini);
-            if (a == INVALID_FILE_ATTRIBUTES || (a & FILE_ATTRIBUTE_DIRECTORY)) {
-                GetModuleFileNameA(NULL, ini, MAX_PATH);
-                if ((slash = strrchr(ini, '\\')) != NULL)
-                    *slash = 0;
-                strncat(ini, "\\aggroroyale.ini", sizeof ini - strlen(ini) - 1);
-            }
-        }
+        char ini[MAX_PATH], val[32];
+        ar_ini_path(ini, sizeof ini);
         GetPrivateProfileStringA("display", "renderer", "vulkan", val, sizeof val, ini);
         _putenv_s("RECOMP_PB_BACKEND", !_stricmp(val, "software") ? "cpu"
                                        : !_stricmp(val, "gpu") || !_stricmp(val, "d3d11")
@@ -467,7 +477,7 @@ static void ar_portable_saves(const char *old_dir)
 #define ST_MAX_SONGS  84 * 6
 #define ST_MAX_TRACKS 16
 
-typedef struct { char path[MAX_PATH]; WCHAR name[32]; uint32_t ms; } ArSong;
+typedef struct { char path[MAX_PATH]; WCHAR name[32]; uint32_t ms; char title[96], artist[96]; } ArSong;
 typedef struct { WCHAR name[32]; int first, count; } ArTrack;
 
 static ArSong  s_st_song[ST_MAX_SONGS];
@@ -524,7 +534,24 @@ static void ar_add_song(const char *path, const char *title, const char *artist)
     s = &s_st_song[s_st_nsongs++];
     snprintf(s->path, sizeof s->path, "%s", path);
     ar_song_name(s->name, title, artist);
+    snprintf(s->title, sizeof s->title, "%s", title);
+    snprintf(s->artist, sizeof s->artist, "%s", artist ? artist : "");
     s->ms = ar_wma_ms(path);
+}
+
+/* A song as the game names it (its own titles, or the database's
+ * "Title - Artist", cut to 31 characters) back to its whole title and
+ * artist, for the now-playing card (music.c). 0 if it is not one of ours. */
+int ar_song_lookup(const WCHAR *name, char *title, size_t tn, char *artist, size_t an)
+{
+    int i;
+    for (i = 0; i < s_st_nsongs; i++)
+        if (!_wcsicmp(name, s_st_song[i].name)) {
+            snprintf(title, tn, "%s", s_st_song[i].title);
+            snprintf(artist, an, "%s", s_st_song[i].artist);
+            return 1;
+        }
+    return 0;
 }
 
 static char *ar_trim(char *s)
@@ -953,6 +980,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 {
     void *xbe_data = NULL;
     size_t xbe_size = 0;
+    /* --tuning-list: write tuning-reference.ini and leave. */
+    int ar_want_tuning_list = __argc > 1 && !strcmp(__argv[1], "--tuning-list");
 
     (void)hInstance;
     (void)hPrevInstance;
@@ -971,7 +1000,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     {
         static char opened[MAX_PATH];
         char exe_dir[MAX_PATH], *slash;
-        if (__argc > 1 && GetFullPathNameA(__argv[1], MAX_PATH, opened, NULL))
+        if (__argc > 1 && !ar_want_tuning_list && GetFullPathNameA(__argv[1], MAX_PATH, opened, NULL))
             __argv[1] = opened;
         GetModuleFileNameA(NULL, exe_dir, MAX_PATH);
         if ((slash = strrchr(exe_dir, '\\')) != NULL) {
@@ -1059,7 +1088,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
         DWORD attr = INVALID_FILE_ATTRIBUTES;
         int found = 0;
         arg[0] = 0;
-        if (__argc > 1) {
+        if (__argc > 1 && !ar_want_tuning_list) {
             snprintf(arg, sizeof arg, "%s", __argv[1]);
             attr = GetFileAttributesA(arg);
             fprintf(stderr, "[BOOT] opened with %s%s\n", arg,
@@ -1128,6 +1157,23 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
             xbox_FramebufferSetWideOptions(1, 1);
         }
         {
+            /* tuning.ini and the Gameplay tab (tuning.c), in the settings'
+             * folder. Before the settings are loaded: its options are saved
+             * with them. */
+            char dir[MAX_PATH], full[MAX_PATH], *slash;
+            ar_ini_path(dir, sizeof dir);
+            if (!GetFullPathNameA(dir, MAX_PATH, full, NULL))
+                snprintf(full, sizeof full, "%s", dir);
+            if ((slash = strrchr(full, '\\')) != NULL)
+                *slash = 0;
+            ar_tuning_init(xbe_data, xbe_size, full);
+            if (ar_want_tuning_list) {
+                int ok = ar_tuning_write_reference();
+                free(xbe_data);
+                return ok ? 0 : 1;
+            }
+        }
+        {
             /* [game] skip_intros has to be known before the first logo. */
             extern void xbox_FramebufferSettingsLoad(void);
             xbox_FramebufferSettingsLoad();
@@ -1147,6 +1193,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
     g_xbox_mem_offset = xbox_GetMemoryOffset();
     printf("Xbox memory mapped. Offset: 0x%llX\n", (unsigned long long)g_xbox_mem_offset);
+    ar_tuning_apply();          /* tuning.ini, and the Gameplay options that are on */
+    ar_music_start();           /* the now-playing card */
 
     /* Bring up the emulated APU.
      *

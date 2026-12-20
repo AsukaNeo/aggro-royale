@@ -27,6 +27,9 @@ add_executable(${PROJECT_NAME} WIN32
     src/recomp_manual.c          # hand-written replacements for game functions
     src/game_check.c             # is this the supported default.xbe?
     src/game_import.c            # first-run setup from a disc image or folder
+    src/tuning.c                 # tuning.ini and the Gameplay tab
+    src/music.c                  # every song on, shuffle, now-playing card
+    src/practice.c               # practice points: keep a spot, go back to it
     src/xiso.c                   # Xbox disc image reader
     src/prof_sampler.c           # sampling profiler, off unless RECOMP_PROF=1
     ${RECOMP_GEN_SOURCES}

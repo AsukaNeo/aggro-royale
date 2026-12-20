@@ -31,6 +31,9 @@ screenshots/
 !docs/images/*.png
 # your settings, written by the settings overlay (F10)
 aggroroyale.ini
+# values and names read from the game, and your own changes to them
+tuning.ini
+tuning-reference.ini
 # frame dumps from runs (game-derived)
 shots/
 # the game's saves (E:\UDATA, E:\TDATA), written beside the game

@@ -42,8 +42,9 @@ NEW LEVELS: THE BONUS FEATURES (BETA)
 
 SETTINGS
   Settings on the title card, or F10 (Back+Start on the pad) while you play.
-  Four tabs: Display, Graphics, Controls and System. Switch them with Q/E,
-  Tab or the bumpers. The line under the list explains each setting.
+  The tabs are Display, Graphics, Controls, Gameplay, Mods, System and
+  About. Switch them with Q/E, Tab or the bumpers. The text beside the list
+  explains each setting.
   - Display mode: Windowed, Borderless or Fullscreen, on the monitor you
     choose. Fullscreen uses the resolution you pick. After switching, the
     game asks whether to keep it, and goes back by itself after 15 seconds.
@@ -56,6 +57,13 @@ SETTINGS
   - Shader, on the Graphics tab: RetroArch presets over the finished picture.
     crt-lottes, crt-lottes-fast and crt-hyllian give a CRT look; fsr is AMD's
     upscaler. Off by default; see shaders\README.txt.
+  - Gameplay: assists (juice, and practice points: F5 keeps a spot, F6
+    goes back to it), cheats (perfect grind, super spin and so on), music
+    (shuffle, and the song's title in the corner when it starts) and the
+    draw distance, never written to your saves. For finer
+    changes, "Write tuning list" there saves tuning-reference.ini, which
+    lists every value in the game's tuning table and says how to change
+    them with a tuning.ini.
   - Pause in background (on by default): the game and its sound stop while
     the window is in the background or minimised.
 

@@ -38,7 +38,7 @@
 For the first time since 2002, you can play **new levels** in *Aggressive Inline*. Give the setup your own disc images of *BMX XXX* and *Dave Mirra Freestyle BMX 2*, and it builds a **plus version** of *Aggressive Inline*: their maps join Free Skate, and their songs join the game's soundtrack, as bonus features.
 
 - **18 bonus levels in Free Skate**: 10 from *Dave Mirra Freestyle BMX 2* (Woodward, Airport, Cloverleaf, Commercial, Devils Peak, Galloon, Greenville, Swamp Trail, Train Yard, Venice Beach) and 8 from *BMX XXX* (Rampage Park, The Dam, Mnco, Mullaly, Launch Pad, Sheep Farm, Syracuse, Root)
-- **38 bonus songs**: both games' soundtracks, each as its own soundtrack in the music menu
+- **38 bonus songs**: both games' soundtracks, each as its own soundtrack in the music menu, and all of them in the playlist from the start
 - Either game on its own works too, and the setup can take its extras out again
 
 > [!WARNING]
@@ -99,10 +99,11 @@ Any Xbox-style controller works and plays as player 1, and so do the DualShock 4
 | F10, or Back+Start | Settings menu |
 | Alt+Enter or F11 | Windowed, or back to Borderless / Fullscreen |
 | F12 | Screenshot |
+| F5 / F6, or Back+Left / Back+Right on the d-pad | Keep a spot / go back to it, with **Practice points** on (Gameplay tab) |
 
 ## Settings
 
-Press **F10**, or **Back+Start** on the pad, at any time. The settings sit under five tabs (Q/E, Tab or the bumpers switch them), each with a line explaining what it does, and the mouse works too.
+Press **F10**, or **Back+Start** on the pad, at any time. The settings sit under seven tabs (Q/E, Tab or the bumpers switch them), each with a line explaining what it does, and the mouse works too.
 
 <p align="center">
   <img src="docs/images/settings-display.png" alt="The settings menu, Display tab" width="820">
@@ -118,6 +119,13 @@ Press **F10**, or **Back+Start** on the pad, at any time. The settings sit under
 
 **Controls**: **rumble**, an extra **stick dead zone** for worn sticks, **square stick**, which stretches a modern pad's diagonals to the corners the way the original Xbox pad reached them, and **PlayStation pads**: DualShock 4 and DualSense work directly, by USB or Bluetooth, with rumble (Auto, the default, ignores them while an Xbox pad, Steam Input or DS4Windows is connected, so one pad never counts twice). The PS button opens the settings menu.
 
+**Gameplay**: off by default except Song titles, and they take effect as you play (the perfect-balance cheats from your next trick). They are kept with the settings, never in your saves.
+- Assists: **Refill empty juice** (an empty meter refills to half instead of ending a career run), **Juice drain** (normal, half, none, or refills: the meter slowly fills back up, as the game's own juice cheat does) **Keep juice in a crash** and **Practice points**: F5 (or Back and left on the d-pad) keeps the spot where you are skating, and F6 (or Back and right) takes you back to it, standing still and facing the same way, to try a line again. In a grind, manual, handplant or wall ride it waits for the trick to end.
+- Cheats: **Perfect grind**, **Perfect manual**, **Perfect handplant**, **Super spin** and **Low-gravity wall ride**.
+- Music: **Shuffle** (the songs in a random order, each once before any repeats) and **Song titles** (on by default: the song and its artist in the corner for a few seconds when one starts).
+- View: **Draw distance**: the level's own, Far (twice it) or Farthest (four times), with the fog moved out to match. It counts from the next level, and shows most in the big outdoor levels.
+- **Write tuning list**: see [Tuning](#tuning).
+
 **Mods**: your **texture packs**, each switched on or off as you play, **Dump textures** and **Open texture packs folder** (see [Texture packs](#texture-packs)).
 
 **System**: **master volume**, **pause in background** (the game and its sound stop while the window is in the background or minimised), **skip intro movies** (straight to the title screen), **screenshot**, **save settings** and **exit**.
@@ -131,6 +139,29 @@ monitor=               ; \\.\DISPLAY2 and so on; empty is the primary monitor
 resolution=desktop     ; WxH for fullscreen, e.g. 1920x1080, or desktop
 pause_on_focus_loss=1  ; 0 keeps the game running in the background
 ```
+
+## Tuning
+
+The game still has its developers' tuning table in it: 405 values for gravity, jumping, grind balance, the camera, scoring, rumble and more. To change some, put a `tuning.ini` next to `aggroroyale.ini`:
+
+```ini
+[Physics]
+Gravity = 50
+Jump = 20
+
+[Scoring: Juice]
+Max Juice Degradation/sec = 1
+```
+
+It's read when the game starts. Each value is kept within the range the developers gave it, and lines the game doesn't know are skipped (the log says which). Without the file, nothing changes.
+
+For the full list, choose **Write tuning list** on the Gameplay tab, or run `aggro_royale.exe --tuning-list`. That saves `tuning-reference.ini`, with every entry, its default and its range, read from your own copy of the game. Copy the lines you want into `tuning.ini`, without the `;` in front.
+
+Good to know:
+- Some entries do nothing, because the finished game no longer reads them.
+- The camera's `FOV` shows from the next level, and each level sets its own `Far Clip`, so a `Far Clip` line has no effect.
+- A few names appear twice in one category, because the game cut them short. The second is written with `#2` after it.
+- A Gameplay option that is on wins over `tuning.ini`. Switched off, your `tuning.ini` value comes back.
 
 ## Mods
 
