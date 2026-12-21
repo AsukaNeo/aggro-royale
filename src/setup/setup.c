@@ -67,7 +67,7 @@ typedef struct {
 
 static const Song DM2_SONGS[] = {
     { "Wakeup.wma",             "Wake Up",             "Rage Against the Machine" },
-    { "Paranoid_nointro.wma",   "Paranoid",            "Black Sabbath" },
+    { "Paranoid_nointro.wma",   "Paranoid",            "Ozzy Osbourne" },
     { "Dointime.wma",           "Doin' Time",          "Sublime" },
     { "Makesnodifference.wma",  "Makes No Difference", "Sum 41" },
     { "SheSellsSanctuary.wma",  "She Sells Sanctuary", "The Cult" },

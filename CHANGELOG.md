@@ -3,6 +3,14 @@
 What changed in each download. The [Releases](https://github.com/AsukaNeo/aggro-royale/releases)
 page has the zips.
 
+## 1.1.1 (2026-12-21)
+
+- **Song titles show the artist for the game's own songs too.** *Aggressive
+  Inline* names its own songs without their artists; the card now adds
+  them (two, "An Idea for a Movie" and "Track 13", are still unknown).
+- *Paranoid* from *Dave Mirra 2* is credited to Ozzy Osbourne, as that game
+  credits it. Run `aggro_setup.exe` again to update an import made before.
+
 ## 1.1.0 (2026-12-20)
 
 - **Every song plays.** The imported *Dave Mirra 2* and *BMX XXX* songs are

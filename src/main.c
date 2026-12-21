@@ -617,21 +617,23 @@ static void ar_read_soundtrack(const char *mod_dir)
 
 static void ar_soundtracks(void)
 {
-    /* The game's own songs, titled as its "Inline Soundtrack" titles them. */
-    static const char *const own[13][2] = {
-        { "choiceisyoursremix.wma", "The Choice Is Yours" },
-        { "imacloudclean.wma",      "I'm a Cloud" },
-        { "youthofanation.wma",     "Youth of the Nation" },
-        { "mondaymorning.wma",      "Monday Morning" },
-        { "sellout.wma",            "Sellout" },
-        { "passingmeby.wma",        "Passing Me By" },
-        { "yourdisease.wma",        "Your Disease" },
-        { "ideaforamovie.wma",      "An Idea for a Movie" },
-        { "wrongway.wma",           "Wrong Way" },
-        { "dontsweat.wma",          "Don't Sweat the Technique" },
-        { "song13edit.wma",         "Track 13" },
-        { "crawlinginthedark.wma",  "Crawling in the Dark" },
-        { "fallingforyou.wma",      "Falling for You" },
+    /* The game's own songs, titled as its "Inline Soundtrack" titles them,
+     * and their artists for the now-playing card (the game shows none). No
+     * artist was found for "An Idea for a Movie" or "Track 13". */
+    static const char *const own[13][3] = {
+        { "choiceisyoursremix.wma", "The Choice Is Yours",       "Black Sheep" },
+        { "imacloudclean.wma",      "I'm a Cloud",               "Boy Hits Car" },
+        { "youthofanation.wma",     "Youth of the Nation",       "P.O.D." },
+        { "mondaymorning.wma",      "Monday Morning",            "Student Rick" },
+        { "sellout.wma",            "Sellout",                   "Reel Big Fish" },
+        { "passingmeby.wma",        "Passing Me By",             "The Pharcyde" },
+        { "yourdisease.wma",        "Your Disease",              "Saliva" },
+        { "ideaforamovie.wma",      "An Idea for a Movie",       "" },
+        { "wrongway.wma",           "Wrong Way",                 "Sublime" },
+        { "dontsweat.wma",          "Don't Sweat the Technique", "Eric B. and Rakim" },
+        { "song13edit.wma",         "Track 13",                  "" },
+        { "crawlinginthedark.wma",  "Crawling in the Dark",      "Hoobastank" },
+        { "fallingforyou.wma",      "Falling for You",           "Student Rick" },
     };
     const char *user = getenv("RECOMP_SAVE_DIR"), *mods = getenv("RECOMP_MODS");
     char music[MAX_PATH], path[MAX_PATH], dir[MAX_PATH];
@@ -644,7 +646,10 @@ static void ar_soundtracks(void)
     s_st_nsongs = s_st_ntracks = 0;
     for (i = 0; i < 13; i++) {
         snprintf(path, sizeof path, "%s\\media\\assets\\audio\\%s", s_game_dir, own[i][0]);
-        ar_add_song(path, own[i][1], "");
+        k = s_st_nsongs;
+        ar_add_song(path, own[i][1], "");       /* named as the game names it */
+        if (s_st_nsongs > k)
+            snprintf(s_st_song[k].artist, sizeof s_st_song[k].artist, "%s", own[i][2]);
     }
     own_count = s_st_nsongs;
     s_st_ntracks = 0;
