@@ -464,13 +464,15 @@ void sub_001003C2(void)
     sub_001003C2_gen();
 }
 
-/* Practice points (practice.c), once a frame on the game's thread, from
- * the frame function. */
+/* Practice points (practice.c) and Hide HUD (hud.c), once a frame on the
+ * game's thread, from the frame function. */
 #include "practice.h"
+#include "hud.h"
 extern void sub_00089C70_gen(void);
 void sub_00089C70(void)
 {
     ar_practice_frame();
+    ar_hud_frame();
     sub_00089C70_gen();
 }
 

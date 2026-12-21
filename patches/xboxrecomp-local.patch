@@ -23637,10 +23637,10 @@ index 3fafbe7..18c758f 100644
  else()
 diff --git a/src/video/fb_about.c b/src/video/fb_about.c
 new file mode 100644
-index 0000000..dbc2539
+index 0000000..eca58e4
 --- /dev/null
 +++ b/src/video/fb_about.c
-@@ -0,0 +1,186 @@
+@@ -0,0 +1,188 @@
 +/* fb_about.c - the settings menu's About tab (fb_present.c).
 + *
 + * The tab lists the other ports by the same author and where to report a
@@ -23683,6 +23683,8 @@ index 0000000..dbc2539
 +    { "BMXAfterDark",   "BMX After Dark",  "BMX XXX",                          "bmx-after-dark" },
 +    { "AgesGTOffline",  "AgesGT Offline",  "Sega GT Online",                   "agesgt-offline" },
 +    { "TitaniumLegion", "Titanium Legion", "Steel Battalion (pre-alpha)",      "titanium-legion" },
++    { "IronWing",       "IronWing",        "GunValkyrie (beta)",               "ironwing" },
++    { "SwordsToAGunfight2", "Swords to a Gunfight 2", "Unreal Championship 2 (beta)", "swordstoagunfight2" },
 +};
 +#define NPORTS ((int)(sizeof s_ports / sizeof s_ports[0]))
 +
@@ -23871,7 +23873,7 @@ index 0000000..273dcb8
 +#endif
 +#endif
 diff --git a/src/video/fb_present.c b/src/video/fb_present.c
-index cee70c0..7750dc9 100644
+index cee70c0..0826712 100644
 --- a/src/video/fb_present.c
 +++ b/src/video/fb_present.c
 @@ -7,28 +7,97 @@
@@ -24239,7 +24241,7 @@ index cee70c0..7750dc9 100644
          memcpy(dst, s_present[s_present_idx],
                 (size_t)s_fb_width * s_fb_height * 4);
          copied = 1;
-@@ -241,353 +387,5247 @@ void xbox_FramebufferWindowFrameStats(uint32_t draws)
+@@ -241,353 +387,5259 @@ void xbox_FramebufferWindowFrameStats(uint32_t draws)
      InterlockedExchange(&s_frame_draws, (LONG)draws);
  }
  
@@ -26482,6 +26484,18 @@ index cee70c0..7750dc9 100644
 +}
 +
 +static void ov_move(int dir);
++
++void xbox_FramebufferSetGameOption(int opt, int value)
++{
++    if (opt < 0 || opt >= s_game_nopts || s_game_opts[opt].action)
++        return;
++    if (value < 0 || value >= game_opt_count(opt))
++        value = 0;
++    InterlockedExchange(&s_game_val[opt], value);
++    if (s_game_changed)
++        s_game_changed(opt, value);
++    s_ov.dirty = 1;                     /* the menu shows it; saved with the menu */
++}
 +
 +static void ov_change(HWND hwnd, int dir)
 +{
@@ -29795,7 +29809,7 @@ index cee70c0..7750dc9 100644
          }
          {
              /* One dump a few seconds in, so the title has had time to render
-@@ -599,45 +5639,94 @@ static DWORD WINAPI fb_thread(LPVOID unused)
+@@ -599,45 +5651,94 @@ static DWORD WINAPI fb_thread(LPVOID unused)
               * pushbuffer executor's own dump follows its draw surface. With
               * double buffering those are different buffers, and measuring
               * progress from the executor's dump reports a blank screen while
@@ -29910,7 +29924,7 @@ index cee70c0..7750dc9 100644
      return 0;
  }
  
-@@ -645,7 +5734,7 @@ void xbox_FramebufferWindowStart(void)
+@@ -645,7 +5746,7 @@ void xbox_FramebufferWindowStart(void)
  {
      HANDLE th;
  
@@ -29919,7 +29933,7 @@ index cee70c0..7750dc9 100644
          return;
      if (InterlockedCompareExchange(&s_fb_running, 1, 0) != 0)
          return;
-@@ -656,4 +5745,47 @@ void xbox_FramebufferWindowStart(void)
+@@ -656,4 +5757,47 @@ void xbox_FramebufferWindowStart(void)
          InterlockedExchange(&s_fb_running, 0);
  }
  
@@ -34725,10 +34739,10 @@ index 0000000..4e0b3d5
 +#endif
 diff --git a/src/video/game_options.h b/src/video/game_options.h
 new file mode 100644
-index 0000000..97776c6
+index 0000000..4f2d756
 --- /dev/null
 +++ b/src/video/game_options.h
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,51 @@
 +/* Options of the game's own in the settings menu: a Gameplay tab beside the
 + * toolkit's, shown only when the game registers some. They are kept under
 + * [gameplay] in the settings ini, never in the title's saves. */
@@ -34764,6 +34778,10 @@ index 0000000..97776c6
 +
 +/* An option's current value: 0 or 1 for a switch, else an index into names. */
 +int xbox_FramebufferGameOption(int opt);
++
++/* Set one from the game, as a hotkey does (any thread): the change callback
++ * runs, and the value is saved with the settings the next time they are. */
++void xbox_FramebufferSetGameOption(int opt, int value);
 +
 +/* Show what music just started: a small card in the bottom-left corner for
 + * ms milliseconds, over the game and under the settings menu. Any thread.

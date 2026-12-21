@@ -22,6 +22,10 @@ int ar_tuning_write_reference(void);
 int ar_music_shuffle(void);
 int ar_music_titles(void);
 
+/* Gameplay > View > Hide HUD (hud.c); F7 sets it too. */
+int ar_hud_hidden(void);
+void ar_hud_set_hidden(int on);
+
 /* Gameplay > Assists > Practice points (practice.c). */
 int ar_practice_on(void);
 

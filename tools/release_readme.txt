@@ -59,8 +59,8 @@ SETTINGS
     upscaler. Off by default; see shaders\README.txt.
   - Gameplay: assists (juice, and practice points: F5 keeps a spot, F6
     goes back to it), cheats (perfect grind, super spin and so on), music
-    (shuffle, and the song's title in the corner when it starts) and the
-    draw distance, never written to your saves. For finer
+    (shuffle, and the song's title in the corner when it starts), the
+    draw distance and Hide HUD (F7), never written to your saves. For finer
     changes, "Write tuning list" there saves tuning-reference.ini, which
     lists every value in the game's tuning table and says how to change
     them with a tuning.ini.

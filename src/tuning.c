@@ -310,7 +310,7 @@ int ar_tuning_write_reference(void)
 
 enum { OPT_JUICE_REFILL, OPT_JUICE_DRAIN, OPT_JUICE_CRASH, OPT_PRACTICE,
        OPT_GRIND, OPT_MANUAL, OPT_HANDPLANT, OPT_SPIN, OPT_WALLRIDE,
-       OPT_SHUFFLE, OPT_SONG_TITLES, OPT_DRAW, OPT_REFERENCE, OPT_COUNT };
+       OPT_SHUFFLE, OPT_SONG_TITLES, OPT_DRAW, OPT_HUD, OPT_REFERENCE, OPT_COUNT };
 
 static const char *reference_action(void)
 {
@@ -355,6 +355,9 @@ static const XboxGameOption s_options[OPT_COUNT] = {
     { "draw_distance", "Draw distance", "View",
       "How far you can see: the level's own distance, twice it, or four times, with its fog "
       "moved out to match. From the next level.", s_draw_names, 3, NULL },
+    { "hide_hud", "Hide HUD", "View",
+      "Hides the juice meter, the score and the trick names, for clean screenshots. "
+      "F7 switches it as you play. The pause menu still shows.", NULL, 0, NULL },
     { NULL, "Write tuning list", "Tuning",
       "Saves tuning-reference.ini beside the settings: every value in the game's tuning table "
       "with its range, for making a tuning.ini.", NULL, 0, reference_action },
@@ -420,6 +423,16 @@ void ar_tuning_init(const void *xbe, size_t xbe_size, const char *dir)
         fprintf(stderr, "[TUNING] no tuning table in this default.xbe\n");
     /* Registered either way: the music rows work without the table. */
     xbox_FramebufferSetGameOptions(s_options, OPT_COUNT, option_changed);
+}
+
+int ar_hud_hidden(void)
+{
+    return xbox_FramebufferGameOption(OPT_HUD);
+}
+
+void ar_hud_set_hidden(int on)
+{
+    xbox_FramebufferSetGameOption(OPT_HUD, on ? 1 : 0);
 }
 
 int ar_practice_on(void)

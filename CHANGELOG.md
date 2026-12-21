@@ -3,7 +3,7 @@
 What changed in each download. The [Releases](https://github.com/AsukaNeo/aggro-royale/releases)
 page has the zips.
 
-## Unreleased
+## 1.1.0 (2026-12-20)
 
 - **Every song plays.** The imported *Dave Mirra 2* and *BMX XXX* songs are
   in the playlist from the start, beside the game's own, instead of waiting
@@ -17,6 +17,8 @@ page has the zips.
   to it, standing still and facing the same way.
 - **Draw distance**, on the Gameplay tab: the level's own, twice it or four
   times, with the fog moved out to match.
+- **Hide HUD**, on the Gameplay tab or **F7** as you play: no juice meter,
+  score or trick names, for clean screenshots. The pause menu still shows.
 - **Juice drain** gains **Refills**: the meter fills back up slowly, as the
   game's own juice cheat does.
 

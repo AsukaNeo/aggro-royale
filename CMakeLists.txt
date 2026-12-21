@@ -30,6 +30,7 @@ add_executable(${PROJECT_NAME} WIN32
     src/tuning.c                 # tuning.ini and the Gameplay tab
     src/music.c                  # every song on, shuffle, now-playing card
     src/practice.c               # practice points: keep a spot, go back to it
+    src/hud.c                    # hide HUD
     src/xiso.c                   # Xbox disc image reader
     src/prof_sampler.c           # sampling profiler, off unless RECOMP_PROF=1
     ${RECOMP_GEN_SOURCES}

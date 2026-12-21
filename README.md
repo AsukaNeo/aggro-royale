@@ -99,6 +99,7 @@ Any Xbox-style controller works and plays as player 1, and so do the DualShock 4
 | F10, or Back+Start | Settings menu |
 | Alt+Enter or F11 | Windowed, or back to Borderless / Fullscreen |
 | F12 | Screenshot |
+| F7 | Hide the HUD, or show it again |
 | F5 / F6, or Back+Left / Back+Right on the d-pad | Keep a spot / go back to it, with **Practice points** on (Gameplay tab) |
 
 ## Settings
@@ -123,7 +124,7 @@ Press **F10**, or **Back+Start** on the pad, at any time. The settings sit under
 - Assists: **Refill empty juice** (an empty meter refills to half instead of ending a career run), **Juice drain** (normal, half, none, or refills: the meter slowly fills back up, as the game's own juice cheat does) **Keep juice in a crash** and **Practice points**: F5 (or Back and left on the d-pad) keeps the spot where you are skating, and F6 (or Back and right) takes you back to it, standing still and facing the same way, to try a line again. In a grind, manual, handplant or wall ride it waits for the trick to end.
 - Cheats: **Perfect grind**, **Perfect manual**, **Perfect handplant**, **Super spin** and **Low-gravity wall ride**.
 - Music: **Shuffle** (the songs in a random order, each once before any repeats) and **Song titles** (on by default: the song and its artist in the corner for a few seconds when one starts).
-- View: **Draw distance**: the level's own, Far (twice it) or Farthest (four times), with the fog moved out to match. It counts from the next level, and shows most in the big outdoor levels.
+- View: **Draw distance**: the level's own, Far (twice it) or Farthest (four times), with the fog moved out to match. It counts from the next level, and shows most in the big outdoor levels. **Hide HUD** (or F7 as you play) takes away the juice meter, the score and the trick names for clean screenshots; the pause menu still shows.
 - **Write tuning list**: see [Tuning](#tuning).
 
 **Mods**: your **texture packs**, each switched on or off as you play, **Dump textures** and **Open texture packs folder** (see [Texture packs](#texture-packs)).
