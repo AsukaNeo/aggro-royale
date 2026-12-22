@@ -22,7 +22,7 @@
 <p align="center">
   <a href="https://github.com/AsukaNeo/aggro-royale/releases/latest"><b>Download</b></a>
   &nbsp;·&nbsp; <a href="#getting-started">Getting started</a>
-  &nbsp;·&nbsp; <a href="#settings">Settings</a>
+  &nbsp;·&nbsp; <a href="#controls-and-settings">Settings</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
   &nbsp;·&nbsp; <a href="https://github.com/AsukaNeo/aggro-royale/issues/new/choose">Report a bug</a>
   &nbsp;·&nbsp; <a href="#more-ports">More ports</a>
@@ -55,7 +55,7 @@ For the first time since 2002, you can play **new levels** in *Aggressive Inline
 - ✅ GPU renderer (Vulkan, or Direct3D 11) in widescreen, with the render resolution adjustable while you play
 - ✅ Optional frame generation up to your display's refresh rate (120 Hz and up)
 - ✅ Everything unlocked from a fresh save (can be turned off), and saves kept next to the game
-- ✅ A settings menu laid out like a PC game's own: windowed, borderless or fullscreen at your monitor's resolutions (see [Settings](#settings))
+- ✅ A settings menu laid out like a PC game's own: windowed, borderless or fullscreen at your monitor's resolutions (see [Settings](#controls-and-settings))
 - ✅ Bonus levels and music from the BMX games (rough spots, see above)
 - 🚧 A couple of effects aren't right yet: the level-up glow, blood from falls
 - ⛔ No online play, and none planned
@@ -81,56 +81,11 @@ Run **`aggro_setup.exe`**. If your games sit next to it, it finds them on its ow
 
 Press **Build**, then **Play**. (If you only want plain *Aggressive Inline*, you can skip the setup: `aggro_royale.exe` asks for your copy the first time.) For scripts: `aggro_setup --build --ai <game> --dm2 <game> --xxx <game>`, with `--no-dm2` or `--no-xxx` to take one out.
 
-## Controls
+## Controls and settings
 
-Any Xbox-style controller works and plays as player 1, and so do the DualShock 4 and DualSense. On the keyboard: **Enter** = Start, **Z X C V** = A B X Y, **WASD** to move, **arrow keys** for the d-pad.
+Any Xbox-style controller works, and so do the DualShock 4 and DualSense, with rumble. The keyboard works too.
 
-| Key | Action |
-|---|---|
-| F10, or Back+Start | Settings menu |
-| Alt+Enter or F11 | Windowed, or back to Borderless / Fullscreen |
-| F12 | Screenshot |
-| F7 | Hide the HUD, or show it again |
-| F5 / F6, or Back+Left / Back+Right on the d-pad | Keep a spot / go back to it, with **Practice points** on (Gameplay tab) |
-
-## Settings
-
-Press **F10**, or **Back+Start** on the pad, at any time. The settings sit under seven tabs (Q/E, Tab or the bumpers switch them), each with a line explaining what it does, and the mouse works too.
-
-<p align="center">
-  <img src="docs/images/settings-display.png" alt="The settings menu, Display tab" width="820">
-</p>
-
-**Display**
-- **Display mode**: Windowed, Borderless or Fullscreen. Fullscreen switches your monitor to the resolution you pick. Alt+Tab gives your desktop back, and it switches again when you return.
-- **Monitor**: the monitor the game shows on, numbered as Windows numbers them.
-- **Resolution**: every resolution your monitor offers, at its highest refresh rate. After a change the game asks whether to keep it, and goes back by itself after 15 seconds.
-- **VSync**, **Scale** (fit, integer or stretch), **Widescreen** with its **Aspect ratio** (16:9, 16:10 or 21:9 ultrawide; menus stay 4:3 and the HUD keeps to the screen edges), **Field of view** (up to 40% wider than the game's own), **Frame generation** and an **FPS counter**.
-
-**Graphics**: the **renderer** (Vulkan, the default, or Direct3D 11 on the GPU, or the console's own way), **render resolution** up to 8x the Xbox's, changed while you play, **anisotropic filtering** up to 16x, **HUD and menu upscaling** (the game's 2D art redrawn 2x or 4x larger with Super-xBR, so it stays sharp at high resolutions), **sharpening** (AMD FidelityFX CAS), **brightness**, **anti-aliasing** (FXAA or SMAA), a **shader** (RetroArch presets through [librashader](https://github.com/SnowflakePowered/librashader): CRT looks, scanlines, sharpening, AMD FSR and NVIDIA NIS), and the filter used to scale the picture, including AMD FSR 1.
-
-**Controls**: **rumble**, an extra **stick dead zone** for worn sticks, **square stick**, which stretches a modern pad's diagonals to the corners the way the original Xbox pad reached them, and **PlayStation pads**: DualShock 4 and DualSense work directly, by USB or Bluetooth, with rumble (Auto, the default, ignores them while an Xbox pad, Steam Input or DS4Windows is connected, so one pad never counts twice). The PS button opens the settings menu.
-
-**Gameplay**: off by default except Song titles, and they take effect as you play (the perfect-balance cheats from your next trick). They are kept with the settings, never in your saves.
-- Assists: **Refill empty juice** (an empty meter refills to half instead of ending a career run), **Juice drain** (normal, half, none, or refills: the meter slowly fills back up, as the game's own juice cheat does) **Keep juice in a crash** and **Practice points**: F5 (or Back and left on the d-pad) keeps the spot where you are skating, and F6 (or Back and right) takes you back to it, standing still and facing the same way, to try a line again. In a grind, manual, handplant or wall ride it waits for the trick to end.
-- Cheats: **Perfect grind**, **Perfect manual**, **Perfect handplant**, **Super spin** and **Low-gravity wall ride**.
-- Music: **Shuffle** (the songs in a random order, each once before any repeats) and **Song titles** (on by default: the song and its artist in the corner for a few seconds when one starts).
-- View: **Draw distance**: the level's own, Far (twice it) or Farthest (four times), with the fog moved out to match. It counts from the next level, and shows most in the big outdoor levels. **Hide HUD** (or F7 as you play) takes away the juice meter, the score and the trick names for clean screenshots; the pause menu still shows.
-- **Write tuning list**: see [Tuning](#tuning).
-
-**Mods**: your **texture packs**, each switched on or off as you play, **Dump textures** and **Open texture packs folder** (see [Texture packs](#texture-packs)).
-
-**System**: **master volume**, **pause in background** (the game and its sound stop while the window is in the background or minimised), **skip intro movies** (straight to the title screen), **screenshot**, **save settings** and **exit**.
-
-The display changes wait for "Apply display changes", as in Windows' own display settings, and settings that only take effect when the game starts offer a restart. Everything is saved in `aggroroyale.ini` next to the exe:
-
-```ini
-[display]
-mode=windowed          ; windowed, borderless or fullscreen
-monitor=               ; \\.\DISPLAY2 and so on; empty is the primary monitor
-resolution=desktop     ; WxH for fullscreen, e.g. 1920x1080, or desktop
-pause_on_focus_loss=1  ; 0 keeps the game running in the background
-```
+Press **F10** (or **Back+Start** on a pad) at any time for the settings menu. Everything is there, including the controls for your pad or keyboard, and it's saved in `aggroroyale.ini` next to the game. **F11** switches between windowed and fullscreen, and **F12** takes a screenshot. **F7** hides the HUD, and **F5** / **F6** keep a spot and go back to it when Practice points is on.
 
 ## Tuning
 
