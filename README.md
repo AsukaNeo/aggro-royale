@@ -48,6 +48,8 @@ For the first time since 2002, you can play **new levels** in *Aggressive Inline
 > [!WARNING]
 > **The bonus features are still rough in places.** These levels were never designed for *Aggressive Inline*. They work because all three games share Z-Axis's engine, and they are still a lot of fun to skate around, but expect rough spots: grinds feel a little different, a few places let you fall out of the level, and there are no challenges or characters on them.
 
+Curious how the levels were made to run in *Aggressive Inline*? See [docs/porting-levels.md](docs/porting-levels.md).
+
 ## What you get
 
 Career, challenges and Free Skate play from start to finish, with menus, audio
@@ -60,7 +62,7 @@ and rumble.
 - Windowed, borderless or fullscreen at your monitor's resolutions
 - Everything unlocked from a fresh save (can be turned off), and saves kept next to the game
 - Bonus levels and music from the BMX games (see above)
-- HD textures: the PS2 versions' community HD packs work as downloaded, on the BMX levels too (see [HD texture packs](#hd-texture-packs-made-for-the-ps2-versions))
+- HD textures: the PS2 versions' community HD packs work as downloaded, on the BMX levels too (see [HD textures](#hd-textures))
 
 ### In progress and known issues
 
@@ -97,40 +99,19 @@ Press **F10** (or **Back+Start** on a pad) at any time for the settings menu. Ev
 
 ## Tuning
 
-The game still has its developers' tuning table in it: 405 values for gravity, jumping, grind balance, the camera, scoring, rumble and more. To change some, put a `tuning.ini` next to `aggroroyale.ini`:
+The game still has its developers' tuning table: 405 values for gravity, jumping, grind balance, the camera, scoring and more. To change some, put a `tuning.ini` next to `aggroroyale.ini`:
 
 ```ini
 [Physics]
 Gravity = 50
 Jump = 20
-
-[Scoring: Juice]
-Max Juice Degradation/sec = 1
 ```
 
-It's read when the game starts. Each value is kept within the range the developers gave it, and lines the game doesn't know are skipped (the log says which). Without the file, nothing changes.
+**Write tuning list** on the Gameplay tab saves `tuning-reference.ini`, with every value, its default and its range. Copy the lines you want into `tuning.ini`, without the `;`. The file is read at start-up, and values are kept within the developers' ranges. Some entries do nothing in the finished game, and a Gameplay option that is switched on wins over `tuning.ini`.
 
-For the full list, choose **Write tuning list** on the Gameplay tab, or run `aggro_royale.exe --tuning-list`. That saves `tuning-reference.ini`, with every entry, its default and its range, read from your own copy of the game. Copy the lines you want into `tuning.ini`, without the `;` in front.
+## HD textures
 
-Good to know:
-- Some entries do nothing, because the finished game no longer reads them.
-- The camera's `FOV` shows from the next level, and each level sets its own `Far Clip`, so a `Far Clip` line has no effect.
-- A few names appear twice in one category, because the game cut them short. The second is written with `#2` after it.
-- A Gameplay option that is on wins over `tuning.ini`. Switched off, your `tuning.ini` value comes back.
-
-## Mods
-
-Anything in a `mods` folder next to the game is laid over the game's own files: put a file at `mods/<your mod>/media/...` and it replaces the game's file at that path. Mods load in name order, and starting a folder's name with `_` switches it off.
-
-A mod can also add music (a `soundtrack.txt` listing its songs) or Free Skate levels (a `levels.txt`). That's how the BMX extras work. If you're curious how their levels were made to run in *Aggressive Inline*, see [docs/porting-levels.md](docs/porting-levels.md).
-
-### Texture packs
-
-A texture pack is a folder in `texture_packs` next to the exe, full of PNG (or DDS) images that replace the game's textures, at any resolution. Each image is named for the texture it replaces. To find the names, switch on **Dump textures** on the Mods tab and play: every texture the game shows is saved once to `texture_dump`, already named. Edit or redraw the ones you want, put them in a folder under `texture_packs`, and the pack is listed on the Mods tab at the next start. Switching a pack on or off there takes effect at once.
-
-#### HD texture packs made for the PS2 versions
-
-Community HD texture packs made for the PS2 versions in PCSX2 work as they are, with nothing to convert. The game ships `texture_maps.txt`, which says which pack image replaces each of its textures. There are three packs, and the imported BMX levels use the last two:
+Community HD texture packs made for the PS2 versions in PCSX2 work as downloaded. The imported BMX levels use their own games' packs:
 
 | Pack | PS2 serial | Covers |
 |---|---|---|
@@ -138,25 +119,7 @@ Community HD texture packs made for the PS2 versions in PCSX2 work as they are, 
 | [*Dave Mirra Freestyle BMX 2*](https://www.mediafire.com/file/14jk0oolynppq79/Dave_Mirra__Freestyle_BMX_2.7z/file) by Bl4ckH4nd | SLUS-20159 | The Dave Mirra 2 levels |
 | [*BMX XXX*](https://gbatemp.net/threads/bmx-xxx-pcsx2-hd-texture.665814/) by mvp899 (download in the description of the video the thread links) | SLUS-20415 | The BMX XXX levels |
 
-1. Download a pack and unpack it into a folder of its own under `texture_packs`. The folder layout inside doesn't matter. **Open texture packs folder** on the Mods tab takes you there.
-2. Start the game and switch the pack on in the Mods tab.
-
-Put in as many of the three as you have. Together they replace about 2,700 textures. A texture without a clear match in the packs keeps its original look. The packs aren't part of Aggro Royale; thanks to their makers for them.
-
-`texture_maps.txt` was made with [`tools/hdpack_match.py`](tools/hdpack_match.py). It matches each texture to the pack image that looks the same, checking shape, colour and structure, and refuses anything unclear.
-
-#### Converting a pack yourself
-
-The older route still works for a pack the map doesn't cover. It converts the pack into a folder of images named for our textures. This needs the project built from source (see [Build it yourself](#building-it-yourself)), which also builds `ddsdecode.exe`, and Python 3.
-
-1. Switch on **Dump textures** and play the levels and menus you want covered. Each texture the game shows is saved once to `texture_dump`.
-2. Convert the pack (a `.zip` or its `replacements` folder):
-   ```bash
-   py -3 tools/pcsx2_texpack.py <pack.zip> build/Release/texture_dump "build/Release/texture_packs/<pack name>"
-   ```
-3. Start the game and switch the pack on in the Mods tab.
-
-Each Xbox texture is matched to the pack image that looks the same at 8x8 with the same shape, then checked again at 32x32 (busy pictures, like a font and a streaky wall, can blur to the same 8x8), and written as a PNG with the PS2's half-strength alpha doubled. Textures under 16 pixels are left alone. Running it again after dumping more levels adds their matches.
+Unpack each pack into a folder of its own under `texture_packs` next to the exe (**Open texture packs folder** on the Mods tab takes you there), then switch it on in the Mods tab. A texture without a clear match keeps its original look. The packs aren't part of Aggro Royale; thanks to their makers for them.
 
 ## Building it yourself
 
