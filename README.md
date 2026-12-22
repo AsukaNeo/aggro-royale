@@ -25,7 +25,7 @@
   &nbsp;·&nbsp; <a href="#controls-and-settings">Settings</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
   &nbsp;·&nbsp; <a href="https://github.com/AsukaNeo/aggro-royale/issues/new/choose">Report a bug</a>
-  &nbsp;·&nbsp; <a href="#more-ports">More ports</a>
+  &nbsp;·&nbsp; <a href="#more-from-me">More from me</a>
   &nbsp;·&nbsp; <a href="https://ko-fi.com/asukaneo">Support on Ko-fi</a>
 </p>
 
@@ -49,16 +49,24 @@ For the first time since 2002, you can play **new levels** in *Aggressive Inline
 > [!WARNING]
 > **The bonus features are still rough in places.** These levels were never designed for *Aggressive Inline*. They work because all three games share Z-Axis's engine, and they are still a lot of fun to skate around, but expect rough spots: grinds feel a little different, a few places let you fall out of the level, and there are no challenges or characters on them.
 
-## Status
+## What you get
 
-- ✅ Career, challenges and Free Skate, menus, audio, controller with rumble, keyboard
-- ✅ GPU renderer (Vulkan, or Direct3D 11) in widescreen, with the render resolution adjustable while you play
-- ✅ Optional frame generation up to your display's refresh rate (120 Hz and up)
-- ✅ Everything unlocked from a fresh save (can be turned off), and saves kept next to the game
-- ✅ A settings menu laid out like a PC game's own: windowed, borderless or fullscreen at your monitor's resolutions (see [Settings](#controls-and-settings))
-- ✅ Bonus levels and music from the BMX games (rough spots, see above)
-- 🚧 A couple of effects aren't right yet: the level-up glow, blood from falls
-- ⛔ No online play, and none planned
+Career, challenges and Free Skate play from start to finish, with menus, audio
+and rumble.
+
+### Enhancements
+
+- Widescreen, with the render resolution changed while you play
+- Optional frame generation up to your display's refresh rate
+- Windowed, borderless or fullscreen at your monitor's resolutions
+- Everything unlocked from a fresh save (can be turned off), and saves kept next to the game
+- Bonus levels and music from the BMX games (see above)
+
+### In progress and known issues
+
+- A couple of effects aren't right yet: the level-up glow, blood from falls
+- The bonus levels have rough spots (see above)
+- No online play, and none planned
 
 ## Getting started
 
@@ -149,24 +157,11 @@ You need [Build Tools for Visual Studio 2022](https://visualstudio.microsoft.com
 
 For testing, `./run.sh <name>` runs the build with its log in `logs/<name>.log` and lists any crashes or missing functions it hit. The other scripts are described in [tools/README.md](tools/README.md).
 
-## More ports
+## More from me
 
-The other Xbox games I've recompiled to run natively on Windows. Each one
-needs your own copy of the game.
-
-| Port | Plays |
-|---|---|
-| [Exonerated](https://github.com/AsukaNeo/Exonerated) | *Deathrow* |
-| [Famous Biker 2](https://github.com/AsukaNeo/famous-biker-2) | *Dave Mirra Freestyle BMX 2* |
-| [BMX After Dark](https://github.com/AsukaNeo/bmx-after-dark) | *BMX XXX* |
-| [AgesGT Offline](https://github.com/AsukaNeo/agesgt-offline) | *Sega GT Online* |
-| [Titanium Legion](https://github.com/AsukaNeo/titanium-legion) | *Steel Battalion* (alpha in progress: the first mission plays) |
-| [IronWing](https://github.com/AsukaNeo/ironwing) | *GunValkyrie* (beta) |
-| [Swords to a Gunfight 2](https://github.com/AsukaNeo/swordstoagunfight2) | *Unreal Championship 2* (beta) |
-
-All of them, new ones included, are listed at
-[github.com/AsukaNeo](https://github.com/AsukaNeo). In the game,
-**Settings > About** has the same links.
+All of my other ports are listed on my [GitHub page](https://github.com/AsukaNeo).
+If you'd like to support them, you can buy me a coffee on
+[Ko-fi](https://ko-fi.com/asukaneo).
 
 ## Credits
 
@@ -174,11 +169,6 @@ All of them, new ones included, are listed at
 - **[xemu](https://github.com/xemu-project/xemu)**, the reference for Xbox hardware behaviour (see [NOTICE](NOTICE))
 - **[Exonerated](https://github.com/AsukaNeo/Exonerated)**, the *Deathrow* port this one follows
 - A professional coder's input throughout
-
-## Support
-
-If you'd like to support this and the other ports, you can buy me a coffee on
-[Ko-fi](https://ko-fi.com/asukaneo).
 
 ## AI assistance
 
