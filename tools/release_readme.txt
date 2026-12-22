@@ -66,6 +66,16 @@ SETTINGS
     them with a tuning.ini.
   - Pause in background (on by default): the game and its sound stop while
     the window is in the background or minimised.
+  - HD textures: community HD packs made for the PS2 versions in PCSX2 work
+    as they are. Unpack each into its own folder under texture_packs (Mods
+    tab, "Open texture packs folder") and switch it on there. Three packs
+    are used: Aggressive Inline (SLUS-20327) for the game's own levels,
+    and Dave Mirra Freestyle BMX 2 (SLUS-20159) and BMX XXX (SLUS-20415)
+    for the BMX levels. texture_maps.txt says which pack image replaces each
+    texture.
+    The packs are not included. Aggressive Inline and Dave Mirra 2 are by
+    Bl4ckH4nd (on MediaFire), BMX XXX by mvp899 (gbatemp.net, "BMX XXX
+    PCSX2 HD texture"); the README on GitHub links each one.
 
 CONTROLS
   Any Xbox-style controller works as player 1. Keyboard: Enter = Start,

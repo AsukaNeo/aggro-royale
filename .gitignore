@@ -47,3 +47,5 @@ build-status.txt
 logs/
 # test runs: the virtual Xbox disk the game creates beside a dev build
 /data/
+# hdpack_match.py thumbnail cache (made from the packs' art)
+tools/_hdcache/

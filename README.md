@@ -60,6 +60,7 @@ and rumble.
 - Windowed, borderless or fullscreen at your monitor's resolutions
 - Everything unlocked from a fresh save (can be turned off), and saves kept next to the game
 - Bonus levels and music from the BMX games (see above)
+- HD textures: the PS2 versions' community HD packs work as downloaded, on the BMX levels too (see [HD texture packs](#hd-texture-packs-made-for-the-ps2-versions))
 
 ### In progress and known issues
 
@@ -127,9 +128,26 @@ A mod can also add music (a `soundtrack.txt` listing its songs) or Free Skate le
 
 A texture pack is a folder in `texture_packs` next to the exe, full of PNG (or DDS) images that replace the game's textures, at any resolution. Each image is named for the texture it replaces. To find the names, switch on **Dump textures** on the Mods tab and play: every texture the game shows is saved once to `texture_dump`, already named. Edit or redraw the ones you want, put them in a folder under `texture_packs`, and the pack is listed on the Mods tab at the next start. Switching a pack on or off there takes effect at once.
 
-#### Packs made for the PS2 version
+#### HD texture packs made for the PS2 versions
 
-A texture pack made for PCSX2 (the PS2 version, SLUS-20327) can be converted. Its images are named for the PS2's texture memory, so they're matched to ours by picture instead. This needs the project built from source (see [Build it yourself](#building-it-yourself)), which also builds `ddsdecode.exe`, and Python 3.
+Community HD texture packs made for the PS2 versions in PCSX2 work as they are, with nothing to convert. The game ships `texture_maps.txt`, which says which pack image replaces each of its textures. There are three packs, and the imported BMX levels use the last two:
+
+| Pack | PS2 serial | Covers |
+|---|---|---|
+| [*Aggressive Inline*](https://www.mediafire.com/file/5dqv5zhmnyeo3zb/Aggressive_Inline.7z/file) by Bl4ckH4nd | SLUS-20327 | The game's own levels |
+| [*Dave Mirra Freestyle BMX 2*](https://www.mediafire.com/file/14jk0oolynppq79/Dave_Mirra__Freestyle_BMX_2.7z/file) by Bl4ckH4nd | SLUS-20159 | The Dave Mirra 2 levels |
+| [*BMX XXX*](https://gbatemp.net/threads/bmx-xxx-pcsx2-hd-texture.665814/) by mvp899 (download in the description of the video the thread links) | SLUS-20415 | The BMX XXX levels |
+
+1. Download a pack and unpack it into a folder of its own under `texture_packs`. The folder layout inside doesn't matter. **Open texture packs folder** on the Mods tab takes you there.
+2. Start the game and switch the pack on in the Mods tab.
+
+Put in as many of the three as you have. Together they replace about 2,700 textures. A texture without a clear match in the packs keeps its original look. The packs aren't part of Aggro Royale; thanks to their makers for them.
+
+`texture_maps.txt` was made with [`tools/hdpack_match.py`](tools/hdpack_match.py). It matches each texture to the pack image that looks the same, checking shape, colour and structure, and refuses anything unclear.
+
+#### Converting a pack yourself
+
+The older route still works for a pack the map doesn't cover. It converts the pack into a folder of images named for our textures. This needs the project built from source (see [Build it yourself](#building-it-yourself)), which also builds `ddsdecode.exe`, and Python 3.
 
 1. Switch on **Dump textures** and play the levels and menus you want covered. Each texture the game shows is saved once to `texture_dump`.
 2. Convert the pack (a `.zip` or its `replacements` folder):

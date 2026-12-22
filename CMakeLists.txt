@@ -123,3 +123,11 @@ endif()
 # into one of ours. A console tool, not part of the game.
 add_executable(ddsdecode tools/ddsdecode.cpp)
 target_link_libraries(ddsdecode PRIVATE d3d11 d3dcompiler windowscodecs ole32)
+
+# texture_maps.txt beside the exe: which PS2 (PCSX2) HD pack image replaces
+# each texture, so the player's own packs work as they are (texture_packs.cpp
+# in the toolkit; made by tools/hdpack_match.py). The release zip takes it from
+# assets/ too (tools/make_release.py).
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/texture_maps.txt" "$<TARGET_FILE_DIR:${PROJECT_NAME}>/texture_maps.txt")
