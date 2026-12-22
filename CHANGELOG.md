@@ -3,6 +3,15 @@
 What changed in each download. The [Releases](https://github.com/AsukaNeo/aggro-royale/releases)
 page has the zips.
 
+## 1.1.2 (2026-12-21)
+
+- **Smoother motion with frame generation off.** The game times each frame and
+  moves the world by that amount. On a PC the frames were read a little late
+  and unevenly, so each step was a slightly different size: turns and camera
+  pans juddered, and the game ran a few percent fast. The game's frame timer
+  now counts whole vblanks, as on the console, so every frame steps the same
+  amount.
+
 ## 1.1.1 (2026-12-21)
 
 - **Song titles show the artist for the game's own songs too.** *Aggressive

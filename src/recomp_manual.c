@@ -715,3 +715,48 @@ void ar_unlock_all_start(void)
 {
     CreateThread(NULL, 0, unlock_thread, NULL, 0, NULL);
 }
+
+/* [pace] The frame function (sub_00089C70) times each frame by
+ * QueryPerformanceCounter (sub_000FF0BB, called from 0x00089C7A), clamps it
+ * to 16.7..33.3 ms (the lower bound one vblank at RECOMP_VBLANK_HZ, see
+ * above) and moves the world by the average of the last eight. On the
+ * console the frame loop wakes right at each vblank, so every frame reads a
+ * whole number of vblanks and the step is steady. Here the loop reads the
+ * clock at an uneven point in the frame: the short readings clamp and the
+ * long ones stay, so the step wobbled from frame to frame (the camera's
+ * turn stepping unevenly, judder with frame generation off) and the game
+ * ran fast. So that one caller gets a clock that moves by the vblanks
+ * raised since its last call (xbox_VblankCount, at RECOMP_VBLANK_HZ), as
+ * the console's would. Every other caller reads the real counter, and so
+ * does this one while no vblank is being raised. */
+extern uint32_t xbox_VblankCount(void);
+extern void sub_000FF0BB_gen(void);
+void sub_000FF0BB(void)
+{
+    static uint64_t s_frame_clock;
+    static uint32_t s_vb_prev;
+    static int s_hz;
+    uint64_t freq;
+    uint32_t vb, out;
+
+    vb = xbox_VblankCount();
+    if (MEM32(g_esp) != 0x00089C7Fu || vb == 0) {
+        sub_000FF0BB_gen();
+        return;
+    }
+    freq = (uint64_t)MEM32(0x1FB7F8u) | ((uint64_t)MEM32(0x1FB7FCu) << 32);
+    if (!s_hz) {
+        const char *e = getenv("RECOMP_VBLANK_HZ");
+        int hz = e ? atoi(e) : 60;
+        s_hz = (hz > 60 && hz <= 360) ? hz : 60;
+        s_frame_clock = xbox_ReadTimeStampCounter();
+    } else {
+        s_frame_clock += (uint64_t)(uint32_t)(vb - s_vb_prev) * (freq / (uint64_t)s_hz);
+    }
+    s_vb_prev = vb;
+    out = MEM32(g_esp + 4);
+    MEM32(out) = (uint32_t)s_frame_clock;
+    MEM32(out + 4) = (uint32_t)(s_frame_clock >> 32);
+    g_eax = 1;
+    g_esp += 8;                           /* ret 4 */
+}
