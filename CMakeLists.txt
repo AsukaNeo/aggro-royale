@@ -131,3 +131,9 @@ target_link_libraries(ddsdecode PRIVATE d3d11 d3dcompiler windowscodecs ole32)
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_SOURCE_DIR}/assets/texture_maps.txt" "$<TARGET_FILE_DIR:${PROJECT_NAME}>/texture_maps.txt")
+# hud_textures.txt beside the exe: the HUD and menu textures HUD and menu
+# upscaling redraws with Super-xBR (keys only, no images; [hud1] in the
+# toolkit). The release zip takes it from assets/ too.
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/hud_textures.txt" "$<TARGET_FILE_DIR:${PROJECT_NAME}>/hud_textures.txt")
