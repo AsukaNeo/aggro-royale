@@ -450,12 +450,16 @@ extern float xbox_FramebufferWindowAspect(void);
 extern int xbox_FramebufferWindowFov(void);
 extern void sub_001003C2_gen(void);
 
-/* How much the in-level camera's view was just widened, for its culling:
- * sub_000C3EE0 sets the projection (here) and then builds the frustum the
- * level is culled against (sub_000C3770) from the camera's own fields, its
- * field of view in degrees (+0x44) and an aspect factor (+0x424). Unwidened,
- * buildings and props at the sides of a 21:9 or wider view pop out. */
-static float s_cull_tan = 1.0f, s_cull_aspect = 1.0f;
+/* The in-level camera's culling. sub_000C3EE0 sets the projection (here,
+ * sub_001003C2) and then builds the frustum the level is culled against
+ * (sub_000C3770) from the camera's own fields: +0x44, its HORIZONTAL field
+ * of view as a binary angle (65536 a turn; 13653 is 75 degrees), and an
+ * aspect factor at +0x424, which with the viewport gives the aspect the
+ * vertical extent is worked out from. The projection is widened here, so
+ * unless the frustum is too, buildings and props at the sides of a 21:9 or
+ * higher field of view pop in and out (aggro-royale #1, #2). The frustum is
+ * built from the projection as actually set, a little past its edges. */
+static float s_cull_fovy, s_cull_aspect, s_cull_ratio = 1.0f;
 static int s_cull_set;
 
 extern void sub_000C3770_gen(void);
@@ -468,31 +472,28 @@ void sub_000C3770(void)
         off = e && *e == '0';
     }
     if (s_cull_set && cam && !off) {
-        /* +0x44 is a binary angle, 65536 to the turn (13653 is 75 degrees),
-         * the same units sub_000C3EE0 turns into fovy. */
         const double unit = 2.0 * 3.14159265358979 / 65536.0;
-        int16_t deg = (int16_t)MEM16(cam + 0x44);
+        /* Objects are tested whole against the planes: keep a margin. */
+        const double margin = 1.10;
+        int16_t angle = (int16_t)MEM16(cam + 0x44);
         float factor = MEMF(cam + 0x424);
-        /* A little past the picture's edge: the test is per object. */
-        const float margin = 1.05f;
-        double half = deg * 0.5 * unit;
-        double wide = 2.0 * atan(tan(half) * s_cull_tan * margin) / unit;
+        double h = 2.0 * atan(tan(s_cull_fovy * 0.5) * s_cull_aspect * margin) / unit;
         s_cull_set = 0;
-        if (wide > 30000.0) wide = 30000.0;     /* under 165 degrees */
-        {
+        if (h > 30000.0) h = 30000.0;           /* under 165 degrees */
+        if (h > angle) {
             static int told;
-            if (told < 3) {
+            if (told < 2) {
                 told++;
-                fprintf(stderr, "[AR] cull: fov %d -> %.0f (65536 a turn), aspect factor %.3f -> %.3f\n",
-                        deg, wide, factor, factor * s_cull_aspect * margin);
+                fprintf(stderr, "[AR] cull: horizontal %d -> %.0f (65536 a turn), aspect factor %.3f -> %.3f\n",
+                        angle, h, factor, factor * s_cull_ratio);
             }
+            MEM16(cam + 0x44) = (uint16_t)(int16_t)(h + 0.5);
+            MEMF(cam + 0x424) = factor * s_cull_ratio;
+            sub_000C3770_gen();
+            MEM16(cam + 0x44) = (uint16_t)angle;
+            MEMF(cam + 0x424) = factor;
+            return;
         }
-        MEM16(cam + 0x44) = (uint16_t)(int16_t)(wide + 0.5);
-        MEMF(cam + 0x424) = factor * s_cull_aspect * margin;
-        sub_000C3770_gen();
-        MEM16(cam + 0x44) = (uint16_t)deg;
-        MEMF(cam + 0x424) = factor;
-        return;
     }
     sub_000C3770_gen();
 }
@@ -515,9 +516,21 @@ void sub_001003C2(void)
             MEMF(g_esp + 8) = 2.0f * atanf(tanf(fovy * 0.5f) * (1.0f + fov / 100.0f));
         }
         if (MEM32(g_esp) == 0x000C404Eu) {     /* the in-level camera */
-            s_cull_tan = 1.0f + (fov > 0 ? fov / 100.0f : 0.0f);
-            s_cull_aspect = MEMF(g_esp + 12) / aspect;
+            s_cull_fovy = MEMF(g_esp + 8);
+            s_cull_aspect = MEMF(g_esp + 12);
+            s_cull_ratio = s_cull_aspect / aspect;
             s_cull_set = 1;
+            /* Particles (Civic's snow, sparks) are point sprites sized in
+             * pixels on the 4:3 frame the window stretches: give them the
+             * world's shape and the widened view's scale, or the snow is
+             * stretched sideways and too big. */
+            {
+                extern void xbox_Nv2aPointScale(float sx, float sy);
+                float shown_aspect = xbox_FramebufferWindowWidescreen()
+                                   ? xbox_FramebufferWindowAspect() : 4.0f / 3.0f;
+                float sy = tanf(fovy_in * 0.5f) / tanf(MEMF(g_esp + 8) * 0.5f);
+                xbox_Nv2aPointScale(sy * (4.0f / 3.0f) / shown_aspect, sy);
+            }
         }
     }
     if (shown < 4) {          /* what each camera asks for, for bug reports */

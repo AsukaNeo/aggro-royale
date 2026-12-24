@@ -29,7 +29,7 @@
 </p>
 
 > [!NOTE]
-> Version 1.1. The game plays from start to finish: career, challenges and Free
+> Version 1.2. The game plays from start to finish: career, challenges and Free
 > Skate. The optional bonus levels still have rough spots. If you hit something,
 > please [open an issue](https://github.com/AsukaNeo/aggro-royale/issues/new/choose).
 
@@ -68,6 +68,7 @@ and rumble.
 
 - A couple of effects aren't right yet: the level-up glow, blood from falls
 - The bonus levels have rough spots (see above)
+- At ultrawide aspects or a high field of view, a few objects can still pop in at the sides of the screen or in the distance, most of all in Industrial
 - No online play, and none planned
 
 ## Getting started

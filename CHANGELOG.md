@@ -3,6 +3,31 @@
 What changed in each download. The [Releases](https://github.com/AsukaNeo/aggro-royale/releases)
 page has the zips.
 
+## 1.2.1 (2026-12-24)
+
+- **Ultrawide and field of view work in levels.** The Widescreen, Aspect and
+  Field of view settings only reached the menus. In a level the picture kept
+  the game's own shape, stretched to fit the window (21:9 looked squashed),
+  and a raised field of view did nothing. Both now apply in every level.
+  ([#1](https://github.com/AsukaNeo/aggro-royale/issues/1),
+  [#2](https://github.com/AsukaNeo/aggro-royale/issues/2))
+- **Less pop-in at the sides of a wide view.** The game only draws what it
+  thinks is on screen, and it was still working that out for its own narrower
+  view. It now uses the widened one. At ultrawide aspects or a high field of
+  view, a few objects can still pop in at the sides or in the distance,
+  most of all in Industrial.
+- **Snow and sparks keep their shape.** Civic's snow and other small effects
+  were stretched sideways and too big at wide aspects or with the field of
+  view raised.
+- **Update button.** The title card shows when a newer release is out and can
+  download and install it for you, keeping your settings. Settings > System >
+  Updates: Notify (the default), Auto or Off.
+- **Sharper HUD and menus** when the HUD upscaling setting is on: it now
+  covers the HUD, menu and font textures in play, not only some of them.
+- **Fewer hitches on Vulkan.** The zip ships a list of the game's graphics
+  pipelines, which are built in the background from the first start.
+- Six kernel and audio fixes from upstream toolkit work.
+
 ## 1.2.0 (2026-12-22)
 
 - **HD textures.** The community HD texture packs made for the PS2 versions in
