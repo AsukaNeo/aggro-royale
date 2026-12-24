@@ -451,8 +451,14 @@ extern int xbox_FramebufferWindowFov(void);
 extern void sub_001003C2_gen(void);
 void sub_001003C2(void)
 {
-    float aspect = MEMF(g_esp + 12);
-    if (aspect > 1.32f && aspect < 1.34f) {
+    static int shown;
+    float aspect = MEMF(g_esp + 12), fovy_in = MEMF(g_esp + 8);
+    /* The menu camera (from 0x000C3DB2) passes 4:3 always. The in-level
+     * camera (from 0x000C404E) passes 4:3, or 1.616 once the title has been
+     * told the TV is widescreen, so it has to be caught at both or levels
+     * stay at the game's own aspect, stretched to 21:9, and ignore the field
+     * of view (aggro-royale #1, #2). */
+    if ((aspect > 1.32f && aspect < 1.34f) || (aspect > 1.60f && aspect < 1.79f)) {
         int fov = xbox_FramebufferWindowFov();
         if (xbox_FramebufferWindowWidescreen())
             MEMF(g_esp + 12) = xbox_FramebufferWindowAspect();
@@ -460,6 +466,11 @@ void sub_001003C2(void)
             float fovy = MEMF(g_esp + 8);
             MEMF(g_esp + 8) = 2.0f * atanf(tanf(fovy * 0.5f) * (1.0f + fov / 100.0f));
         }
+    }
+    if (shown < 4) {          /* what each camera asks for, for bug reports */
+        shown++;
+        fprintf(stderr, "[AR] camera: aspect %.3f -> %.3f, fovy %.3f -> %.3f (from 0x%08X)\n",
+                aspect, MEMF(g_esp + 12), fovy_in, MEMF(g_esp + 8), MEM32(g_esp));
     }
     sub_001003C2_gen();
 }
