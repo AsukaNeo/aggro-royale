@@ -4,7 +4,8 @@ set -eo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 XBE="$ROOT/game/default.xbe"
 SECTIONS=D3DX,XGRPH,DSOUND,WMADECXM,WMADEC,BINK,BINK32,BINK32A,BINK16,BINK4444,BINK5551,BINKYUY2,BINK16MX,BINK16X2,BINK16M,BINK32MX,BINK32X2,BINK32M,D3D,XPP,DOLBY
-cd "$ROOT/../xboxrecomp"
+# The toolkit the build uses: XBOXRECOMP_DIR, as for cmake, else ../xboxrecomp.
+cd "${XBOXRECOMP_DIR:-$ROOT/../xboxrecomp}"
 AJ=tools/disasm/output/default_analysis.json
 mkdir -p tools/disasm/output
 [ -f $AJ ] || py -3 -m tools.xbe_parser "$XBE" --json $AJ --quiet

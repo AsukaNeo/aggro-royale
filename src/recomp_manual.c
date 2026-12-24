@@ -449,6 +449,54 @@ extern int xbox_FramebufferWindowWidescreen(void);
 extern float xbox_FramebufferWindowAspect(void);
 extern int xbox_FramebufferWindowFov(void);
 extern void sub_001003C2_gen(void);
+
+/* How much the in-level camera's view was just widened, for its culling:
+ * sub_000C3EE0 sets the projection (here) and then builds the frustum the
+ * level is culled against (sub_000C3770) from the camera's own fields, its
+ * field of view in degrees (+0x44) and an aspect factor (+0x424). Unwidened,
+ * buildings and props at the sides of a 21:9 or wider view pop out. */
+static float s_cull_tan = 1.0f, s_cull_aspect = 1.0f;
+static int s_cull_set;
+
+extern void sub_000C3770_gen(void);
+void sub_000C3770(void)
+{
+    static int off = -1;      /* AR_WIDE_CULL=0: the game's own frustum, for comparison */
+    uint32_t cam = g_esi;
+    if (off < 0) {
+        const char *e = getenv("AR_WIDE_CULL");
+        off = e && *e == '0';
+    }
+    if (s_cull_set && cam && !off) {
+        /* +0x44 is a binary angle, 65536 to the turn (13653 is 75 degrees),
+         * the same units sub_000C3EE0 turns into fovy. */
+        const double unit = 2.0 * 3.14159265358979 / 65536.0;
+        int16_t deg = (int16_t)MEM16(cam + 0x44);
+        float factor = MEMF(cam + 0x424);
+        /* A little past the picture's edge: the test is per object. */
+        const float margin = 1.05f;
+        double half = deg * 0.5 * unit;
+        double wide = 2.0 * atan(tan(half) * s_cull_tan * margin) / unit;
+        s_cull_set = 0;
+        if (wide > 30000.0) wide = 30000.0;     /* under 165 degrees */
+        {
+            static int told;
+            if (told < 3) {
+                told++;
+                fprintf(stderr, "[AR] cull: fov %d -> %.0f (65536 a turn), aspect factor %.3f -> %.3f\n",
+                        deg, wide, factor, factor * s_cull_aspect * margin);
+            }
+        }
+        MEM16(cam + 0x44) = (uint16_t)(int16_t)(wide + 0.5);
+        MEMF(cam + 0x424) = factor * s_cull_aspect * margin;
+        sub_000C3770_gen();
+        MEM16(cam + 0x44) = (uint16_t)deg;
+        MEMF(cam + 0x424) = factor;
+        return;
+    }
+    sub_000C3770_gen();
+}
+
 void sub_001003C2(void)
 {
     static int shown;
@@ -465,6 +513,11 @@ void sub_001003C2(void)
         if (fov > 0) {
             float fovy = MEMF(g_esp + 8);
             MEMF(g_esp + 8) = 2.0f * atanf(tanf(fovy * 0.5f) * (1.0f + fov / 100.0f));
+        }
+        if (MEM32(g_esp) == 0x000C404Eu) {     /* the in-level camera */
+            s_cull_tan = 1.0f + (fov > 0 ? fov / 100.0f : 0.0f);
+            s_cull_aspect = MEMF(g_esp + 12) / aspect;
+            s_cull_set = 1;
         }
     }
     if (shown < 4) {          /* what each camera asks for, for bug reports */
