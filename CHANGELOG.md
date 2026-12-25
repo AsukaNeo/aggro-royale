@@ -3,6 +3,19 @@
 What changed in each download. The [Releases](https://github.com/AsukaNeo/aggro-royale/releases)
 page has the zips.
 
+## 1.2.2 (2026-12-25)
+
+- **Fixed short freezes on Vulkan.** Saving the shader cache could hold the
+  picture for up to a second; it's now done in the background.
+- **3D sound is placed correctly.** Sounds around you now use the right filter
+  for each ear and the right speakers, and the game's own low-pass and
+  equalizer settings are applied.
+- **Fixed a possible sound freeze** when a sound stopped at just the wrong
+  moment, and made 3D sound take less CPU time.
+- **Steadier long sessions.** The game's memory could run out of bookkeeping
+  after tens of thousands of small allocations.
+- Several smaller kernel and audio fixes from upstream toolkit work.
+
 ## 1.2.1 (2026-12-24)
 
 - **Ultrawide and field of view work in levels.** The Widescreen, Aspect and
