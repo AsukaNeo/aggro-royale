@@ -24,8 +24,8 @@ page has the zips.
   Updates: Notify (the default), Auto or Off.
 - **Sharper HUD and menus** when the HUD upscaling setting is on: it now
   covers the HUD, menu and font textures in play, not only some of them.
-- **Fewer hitches on Vulkan.** The zip ships a list of the game's graphics
-  pipelines, which are built in the background from the first start.
+- **Fewer hitches on Vulkan.** The game's graphics pipelines are remembered
+  on your PC and built in the background at the next start.
 - Six kernel and audio fixes from upstream toolkit work.
 
 ## 1.2.0 (2026-12-22)
