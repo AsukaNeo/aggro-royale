@@ -44,5 +44,5 @@
     "Testing on more graphics cards",
     "Linux / Steam Deck build"
   ],
-  "notes": "Version 1.0. Plays start to finish: career, challenges and Free Skate. Vulkan renderer by default (Direct3D 11 as fallback) in widescreen at up to 8x render resolution, HUD and menu art upscaled with Super-xBR, SMAA, FSR 1 and RetroArch shaders, optional frame generation, everything unlocked on a fresh save, saves beside the game. A setup builds it with your own North American copy and, if you own them, adds the 18 levels of Dave Mirra Freestyle BMX 2 and BMX XXX to Free Skate and both soundtracks. Next: grind feel and fall-through spots on the added levels, the level-up glow."
+  "notes": "Version 1.3. Plays start to finish: career, challenges and Free Skate. Vulkan renderer by default (Direct3D 11 as fallback) in widescreen at up to 8x render resolution, HUD and menu art upscaled with Super-xBR, SMAA, FSR 1 and RetroArch shaders, optional frame generation, everything unlocked on a fresh save, saves beside the game. A setup builds it with your own North American copy and, if you own them, adds the 18 levels of Dave Mirra Freestyle BMX 2 and BMX XXX to Free Skate and both soundtracks. Next: grind feel and fall-through spots on the added levels, the level-up glow."
 }

@@ -3,7 +3,7 @@ A recompilation of Aggressive Inline for the original Xbox, running natively
 on Windows.
 https://github.com/AsukaNeo/aggro-royale
 
-This is a beta. The game plays from start to finish; expect rough edges.
+The game plays from start to finish; the added levels have rough edges.
 Report problems at https://github.com/AsukaNeo/aggro-royale/issues
 (describe what happened; never attach game files).
 

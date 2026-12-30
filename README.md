@@ -28,11 +28,6 @@
   &nbsp;·&nbsp; <a href="https://ko-fi.com/asukaneo">Support on Ko-fi</a>
 </p>
 
-> [!NOTE]
-> Version 1.2. The game plays from start to finish: career, challenges and Free
-> Skate. The optional bonus levels still have rough spots. If you hit something,
-> please [open an issue](https://github.com/AsukaNeo/aggro-royale/issues/new/choose).
-
 ## About
 
 *Aggressive Inline* (2002) is Z-Axis's inline skating game, and one of the best of its era. **Aggro Royale** turns its Xbox code into C and compiles it for a modern PC, so it runs natively, no emulator, with widescreen, higher resolutions and smoother frame rates on top. If you also own *Dave Mirra Freestyle BMX 2* or *BMX XXX*, their levels and music can come along too. Bring your own copies: nothing from any game is included here.
